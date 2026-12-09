@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
+/*
+  Tokens del sitio. Paleta neutra provisional: los colores de marca llegarán
+  con el logo del consultorio. Cambie los valores aquí y se aplican en todo el sitio.
+  Contrastes (sobre --fondo): --texto ≈ 16:1, --texto-suave ≈ 7:1,
+  --acento-texto sobre --acento ≈ 11:1 (todos cumplen AA).
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fondo: #faf8f5;
+  --superficie: #ffffff;
+  --superficie-suave: #f1eee9;
+  --texto: #1c1b19;
+  --texto-suave: #57534e;
+  --borde: #d6d1ca;
+  --acento: #2e3d45;
+  --acento-hover: #1f2b31;
+  --acento-texto: #ffffff;
+  --foco: #1a56b8;
+  --aviso-fondo: #fff4d6;
+  --aviso-texto: #5c4100;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-suave: var(--superficie-suave);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+  --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
+  --color-acento-texto: var(--acento-texto);
+  --color-foco: var(--foco);
+  --color-aviso-fondo: var(--aviso-fondo);
+  --color-aviso-texto: var(--aviso-texto);
+
+  --font-titulos: var(--font-fraunces), Georgia, serif;
+  --font-cuerpo: var(--font-atkinson), system-ui, sans-serif;
+  --font-sans: var(--font-cuerpo);
+
+  /* Escala tipográfica: cuerpo mínimo 18 px. */
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.6;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.55;
+
+  /* Espaciado y anchos */
+  --spacing-seccion: 4rem;
+  --spacing-seccion-lg: 6rem;
+  --container-contenido: 72rem;
+  --container-lectura: 40rem;
+  --radius-control: 0.5rem;
+  --radius-tarjeta: 0.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--fondo);
+  color: var(--texto);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cuerpo);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titulos);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Foco visible y consistente para teclado. */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

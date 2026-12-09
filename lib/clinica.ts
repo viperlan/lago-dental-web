@@ -13,8 +13,17 @@ export type RedSocial = {
   url: string;
 };
 
+export type Logo = {
+  /** Ruta dentro de public/, por ejemplo "/logo/lago-dental.svg". */
+  src: string;
+  ancho: number;
+  alto: number;
+};
+
 export type Clinica = {
   nombre: string;
+  /** null mientras no se entregue el logo: se muestra el nombre en texto. */
+  logo: Logo | null;
   eslogan: string;
   descripcion: string;
   direccion: string;
@@ -39,6 +48,7 @@ export type Clinica = {
 
 export const clinica: Clinica = {
   nombre: "Lago Dental",
+  logo: null,
   eslogan: "Eslogan por definir",
   descripcion: "Descripción breve del consultorio por definir.",
   direccion: "Dirección por definir",
