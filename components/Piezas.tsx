@@ -34,14 +34,6 @@ export function LogoCompleto({ className = "", prioridad = false }: { className?
   );
 }
 
-/** Aviso visible cuando un texto de salud aún no fue revisado por un odontólogo. */
-export function AvisoBorrador() {
-  return (
-    <p className="rounded-card bg-cream px-5 py-4 font-medium text-accent-deep">
-      {textos.borrador}
-    </p>
-  );
-}
 
 /** Nota de que el odontólogo evalúa cada caso. */
 export function NotaEvaluacion() {

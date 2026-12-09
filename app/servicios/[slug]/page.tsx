@@ -5,7 +5,7 @@ import { obtenerServicio, servicios } from "@/lib/servicios";
 import { profesionalesDeServicio } from "@/lib/profesionales";
 import { textos } from "@/lib/textos";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
-import { AvisoBorrador, EnlaceTexto, NotaEvaluacion } from "@/components/Piezas";
+import { EnlaceTexto, NotaEvaluacion } from "@/components/Piezas";
 
 // Solo existen las páginas generadas en el build (exportación estática).
 export const dynamicParams = false;
@@ -58,12 +58,10 @@ export default async function PaginaServicio({ params }: PageProps<"/servicios/[
 
       <div className="mt-12 grid grid-cols-[minmax(0,1fr)] items-start gap-x-[var(--gap-columns)] gap-y-12 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)]">
         <div>
-          {!servicio.revisado && <AvisoBorrador />}
-
           {apartados.length > 0 ? (
-            <div className="mt-4">
+            <div>
               {apartados.map((a) => (
-                <section key={a.titulo} className="border-b border-rule py-8">
+                <section key={a.titulo} className="border-b border-rule py-8 first:pt-0">
                   <h2 className="text-2xl">{a.titulo}</h2>
                   <p className="mt-3">{a.texto}</p>
                 </section>

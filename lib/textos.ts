@@ -24,8 +24,6 @@ export const textos = {
   fotoPendiente: "Foto por definir",
   explicacionPendiente:
     "La explicación de este servicio se publicará cuando el consultorio la entregue.",
-  borrador:
-    "Borrador: este texto está pendiente de revisión por un odontólogo del consultorio.",
   datosProvisionales:
     "Sitio en preparación: algunos datos son provisionales y se completarán pronto.",
   avisoInformativo:
