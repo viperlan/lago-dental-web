@@ -27,7 +27,10 @@ export function Header() {
         </Link>
         <div className="flex w-full items-center gap-6 md:w-auto">
           <NavEnlaces />
-          <BotonWhatsApp variante="compacto" className="hidden shrink-0 md:inline-flex" />
+          {/* En móvil se usa la barra fija inferior. */}
+          <div className="hidden shrink-0 md:block">
+            <BotonWhatsApp variante="compacto" />
+          </div>
         </div>
       </div>
     </header>
