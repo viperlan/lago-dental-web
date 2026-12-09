@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Sitio estático para Cloudflare Pages: genera la carpeta out/.
+  // Cache Components no es compatible con output: "export"; no lo actives.
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
