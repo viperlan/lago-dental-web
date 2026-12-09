@@ -3,6 +3,7 @@ import Link from "next/link";
 import { profesionales, serviciosDeProfesional } from "@/lib/profesionales";
 import { textos } from "@/lib/textos";
 import { EncabezadoPagina, FotoProfesional } from "@/components/Piezas";
+import { ListaHorarios } from "@/components/Ubicacion";
 
 export const metadata: Metadata = {
   title: textos.equipo.titulo,
@@ -30,6 +31,14 @@ export default function PaginaEquipo() {
                 <p className="mt-3 text-lg">{p.titulo}</p>
                 <p className="text-muted">{p.especialidad}</p>
                 <p className="mt-5">{p.bio}</p>
+                <h3 className="mt-8">{textos.equipo.horario}</h3>
+                <div className="mt-3">
+                  {p.soloConCitaPrevia ? (
+                    <p>{textos.equipo.soloConCitaPrevia}</p>
+                  ) : (
+                    <ListaHorarios horarios={p.horario} />
+                  )}
+                </div>
                 <h3 className="mt-8">{textos.equipo.serviciosQueOfrece}</h3>
                 <ul className="mt-4 flex flex-wrap gap-3">
                   {serviciosDeProfesional(p).map((s) => (

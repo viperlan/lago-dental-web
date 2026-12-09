@@ -1,11 +1,11 @@
-import { clinica } from "@/lib/clinica";
+import { clinica, type Horario } from "@/lib/clinica";
 import { textos } from "@/lib/textos";
 
-/** Lista de horarios del consultorio; las horas van en DM Mono. */
-export function ListaHorarios() {
+/** Lista de horarios (por defecto, los del consultorio); las horas van en DM Mono. */
+export function ListaHorarios({ horarios = clinica.horarios }: { horarios?: Horario[] }) {
   return (
     <dl className="space-y-1">
-      {clinica.horarios.map((h) => (
+      {horarios.map((h) => (
         <div key={h.dias} className="flex flex-wrap gap-x-3">
           <dt className="font-semibold">{h.dias}:</dt>
           <dd className="dato">{h.horas}</dd>
@@ -21,7 +21,7 @@ export function Direccion() {
     <address className="not-italic">
       {clinica.direccion}
       <br />
-      {clinica.ciudad}, {clinica.pais}
+      {clinica.ciudad}, {clinica.provincia}, {clinica.pais}
     </address>
   );
 }

@@ -30,6 +30,7 @@ export type Clinica = {
   descripcion: string;
   direccion: string;
   ciudad: string;
+  provincia: string;
   pais: string;
   /** Enlace "Cómo llegar" de Google Maps. null mientras no se entregue. */
   googleMapsUrl: string | null;
@@ -61,7 +62,9 @@ export const clinica: Clinica = {
   eslogan: "Eslogan por definir",
   descripcion: "Descripción breve del consultorio por definir.",
   direccion: "Dirección por definir",
-  ciudad: "Ciudad por definir",
+  // Ciudad candidata, entregada por el consultorio; pendiente de confirmar.
+  ciudad: "Lago Agrio (Nueva Loja)",
+  provincia: "Sucumbíos",
   pais: "Ecuador",
   googleMapsUrl: null,
   horarios: [{ dias: "Días por definir", horas: "Horario por definir" }],

@@ -58,12 +58,15 @@ export const textos = {
     cuandoConsultar: "¿Cuándo conviene consultar?",
     profesionales: "Profesionales que lo ofrecen",
     sinProfesionales: "Profesional por definir.",
+    valoracionPrevia: "Este tratamiento requiere una valoración previa con el odontólogo.",
     volver: "Volver a servicios",
   },
   equipo: {
     titulo: "Equipo",
     intro: "Conozca a los profesionales del consultorio y los servicios que ofrece cada uno.",
     serviciosQueOfrece: "Servicios que ofrece",
+    horario: "Horario de atención",
+    soloConCitaPrevia: "Atiende solo con cita previa.",
   },
   contacto: {
     titulo: "Contacto",

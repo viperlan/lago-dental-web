@@ -51,6 +51,9 @@ export default async function PaginaServicio({ params }: PageProps<"/servicios/[
           <span className="pastilla pastilla-fija">{servicio.especialidad}</span>
         </p>
         <p className="mt-5 max-w-[44ch] text-lead text-ink-2">{servicio.resumen}</p>
+        {servicio.requiereValoracion && (
+          <p className="mt-4 font-semibold text-accent-deep">{textos.servicio.valoracionPrevia}</p>
+        )}
       </header>
 
       <div className="mt-12 grid grid-cols-[minmax(0,1fr)] items-start gap-x-[var(--gap-columns)] gap-y-12 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)]">

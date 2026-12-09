@@ -20,6 +20,7 @@ export function DatosEstructurados() {
       "@type": "PostalAddress",
       streetAddress: clinica.direccion,
       addressLocality: clinica.ciudad,
+      addressRegion: clinica.provincia,
       addressCountry: "EC",
     },
     ...(clinica.logo && { logo: new URL(clinica.logo.src, clinica.sitioUrl).toString() }),
