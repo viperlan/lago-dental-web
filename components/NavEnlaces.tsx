@@ -22,13 +22,12 @@ export function NavEnlaces() {
               <Link
                 href={item.href}
                 aria-current={activo ? "page" : undefined}
-                className={`inline-flex min-h-12 items-center rounded-input px-1.5 whitespace-nowrap sm:px-3 decoration-2 underline-offset-[8px] transition-colors hover:text-ink hover:underline active:text-accent-deep ${
-                  activo
-                    ? "font-semibold text-ink underline decoration-accent"
-                    : "text-muted decoration-gold"
+                className={`nav-enlace inline-flex min-h-12 items-center rounded-input px-1.5 whitespace-nowrap transition-colors hover:text-ink active:text-accent-deep sm:px-3 ${
+                  activo ? "font-semibold text-ink" : "text-muted"
                 }`}
               >
-                {item.etiqueta}
+                {/* La línea inferior (::after) mide lo mismo que el texto. */}
+                <span>{item.etiqueta}</span>
               </Link>
             </li>
           );

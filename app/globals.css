@@ -1,7 +1,8 @@
 /* Hallmark · shape: Marquee Hero (draw f3610d; photo band, free times and a separate hours section swapped out, see Picks) · genre: modern-minimal · theme: Dose (deal 1/3, seed dental-clinic-ecuador-who-4512·171c2da2·2026-12-09·r0) · redesign: full
- * hero: Index (/), Settled (inner pages) · nav: floating pill · footer: mast · imagery: none, the client's logo only · signature: the gold logo set large on a white label beside the treatments index · dose: white ground, brand bronze for the green, tints cut to cream, no window light, static grain
+ * hero: Index (/), Settled (inner pages) · nav: floating pill · footer: mast · imagery: none, the client's logo only · signature: the gold logo set large on a white label beside the treatments index · dose: white ground, brand bronze for the green, tints cut to cream, window light on / only (90s drift, paused off screen, still under reduced motion), static grain
  * axes: light/grotesk-sans/chromatic-bronze · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R5 V4 · weakest: S, every fact is still a placeholder; led with the real logo and the real treatments, nothing invented to fill */
+/* Hallmark · waive 29 · four blurred panes of warm window light behind the home hero only, the Dose surface itself, never behind small text without its own label · the clinic owner asked for the window light to make the first screen feel alive */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -49,12 +50,18 @@
       background-color var(--dur-micro) var(--ease-out),
       box-shadow var(--dur-micro) var(--ease-out);
   }
+  /* Al pasar el mouse el botón se eleva sobre su borde; al presionar se hunde. */
   .boton:hover {
-    background: var(--color-accent-deep);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glint) 22%, transparent),
+      0 0 0 1px var(--color-accent-deep),
+      0 5px 0 var(--color-accent-deep);
   }
   .boton:active {
     transform: translateY(3px);
     box-shadow: 0 0 0 1px var(--color-accent-deep);
+    transition-duration: 60ms;
   }
   .boton:focus-visible {
     outline: 3px solid var(--color-focus);
@@ -76,7 +83,9 @@
       0 3px 0 var(--color-control-rim);
   }
   .boton-claro:hover {
-    background: var(--color-tray);
+    box-shadow:
+      0 0 0 1px var(--color-control-rim),
+      0 5px 0 var(--color-control-rim);
   }
   .boton-claro:active {
     box-shadow: 0 0 0 1px var(--color-control-rim);
@@ -109,11 +118,16 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
-    transition: color var(--dur-micro) var(--ease-out);
+    transition:
+      color var(--dur-short) var(--ease-out),
+      text-decoration-thickness var(--dur-short) var(--ease-out),
+      text-underline-offset var(--dur-short) var(--ease-out);
   }
+  /* El subrayado engrosa y se acerca al texto. */
   .enlace:hover {
     color: var(--color-accent-deep);
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
   }
   .enlace:active {
     color: var(--color-ink);
@@ -149,16 +163,26 @@
     font-weight: 500;
     text-decoration: none;
     box-shadow: 0 0 0 1px var(--color-control-rim);
+  }
+  /* La pastilla enlazada es una tecla: se eleva al pasar el mouse y se hunde al presionar. */
+  a.pastilla {
+    box-shadow:
+      0 0 0 1px var(--color-control-rim),
+      0 2px 0 var(--color-control-rim);
     transition:
-      background-color var(--dur-micro) var(--ease-out),
-      color var(--dur-micro) var(--ease-out);
+      transform var(--dur-micro) var(--ease-out),
+      box-shadow var(--dur-micro) var(--ease-out);
   }
   a.pastilla:hover {
-    background: var(--color-tray);
-    color: var(--color-accent-deep);
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px var(--color-control-rim),
+      0 4px 0 var(--color-control-rim);
   }
   a.pastilla:active {
-    background: var(--color-cream);
+    transform: translateY(2px);
+    box-shadow: 0 0 0 1px var(--color-control-rim);
+    transition-duration: 60ms;
   }
   .pastilla-fija {
     min-height: 0;
@@ -173,5 +197,123 @@
     font-family: var(--font-outlier);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
+  }
+
+  /* Enlaces de la navegación: la línea crece desde la izquierda al pasar el mouse. */
+  .nav-enlace > span {
+    position: relative;
+  }
+  .nav-enlace > span::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .nav-enlace:hover > span::after {
+    transform: scaleX(1);
+  }
+  .nav-enlace[aria-current="page"] > span::after {
+    background: var(--color-accent);
+    transform: scaleX(1);
+  }
+
+  /*
+    Fila de servicio: toda la fila es el enlace (el ::after del título la cubre).
+    Al pasar el mouse la fila se ilumina como papel blanco; el foco se dibuja en la fila.
+  */
+  .fila-servicio {
+    position: relative;
+    isolation: isolate;
+  }
+  /* El fondo sobresale 12 px a cada lado para que el texto siga alineado con las líneas. */
+  .fila-servicio::before {
+    content: "";
+    position: absolute;
+    inset: 6px -12px;
+    z-index: -1;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  .fila-servicio:hover::before {
+    opacity: 1;
+  }
+  .fila-servicio:has(a:active)::before {
+    background: var(--color-tray);
+  }
+  .fila-servicio .enlace-titulo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .fila-servicio .enlace-titulo:focus-visible {
+    outline: none;
+  }
+  .fila-servicio:has(a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Enlaces del índice del inicio: el nombre se desplaza un poco hacia la derecha. */
+  .indice-enlace > span {
+    display: inline-block;
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out);
+  }
+  .indice-enlace:hover > span {
+    transform: translateX(6px);
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+  .indice-enlace:active > span {
+    transform: translateX(3px);
+  }
+
+  /*
+    Luz de ventana (firma del tema Dose): cuatro paneles de luz cálida, difusos,
+    que derivan despacio sobre el papel detrás de la primera pantalla.
+    Decorativa: aria-hidden, sin texto encima de menor contraste (la luz aclara el fondo).
+    Se pausa fuera de pantalla (LuzVentana.tsx) y queda quieta con "reducir movimiento".
+  */
+  .luz-ventana {
+    position: absolute;
+    inset: -12% -8% -4% -8%;
+    z-index: 0;
+    pointer-events: none;
+    transform: rotate(-6deg) skewX(-12deg);
+    /* Máscara de transparencia (no es color): la luz se desvanece antes del borde de la sección. */
+    mask-image: var(--mask-light);
+  }
+  .luz-ventana > span {
+    position: absolute;
+    width: 24%;
+    height: 44%;
+    border-radius: 6px;
+    background: var(--light-pane);
+    filter: blur(26px);
+    animation: deriva-luz 90s var(--ease-in-out) infinite alternate;
+  }
+  .luz-ventana > span:nth-child(1) { left: 18%; top: 4%; }
+  .luz-ventana > span:nth-child(2) { left: 44%; top: 4%; }
+  .luz-ventana > span:nth-child(3) { left: 18%; top: 52%; }
+  .luz-ventana > span:nth-child(4) { left: 44%; top: 52%; }
+  .luz-ventana[data-pausada] > span {
+    animation-play-state: paused;
+  }
+  @keyframes deriva-luz {
+    from { transform: translate3d(-6%, -2%, 0); opacity: 0.75; }
+    to { transform: translate3d(34%, 8%, 0); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .luz-ventana > span { animation: none; }
   }
 }

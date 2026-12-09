@@ -52,7 +52,7 @@ export function FilaServicio({
 }) {
   const Titulo = nivel;
   return (
-    <div className="grid gap-x-[var(--gap-columns)] gap-y-2 border-t border-rule py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:py-8">
+    <div className="fila-servicio grid gap-x-[var(--gap-columns)] gap-y-2 border-t border-rule py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:py-8">
       <div>
         <Titulo className="text-title">
           <Link href={`/servicios/${servicio.slug}`} className="enlace-titulo">

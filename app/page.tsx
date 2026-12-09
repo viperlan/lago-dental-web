@@ -14,6 +14,7 @@ import {
   LogoCompleto,
 } from "@/components/Piezas";
 import { Direccion, EnlaceComoLlegar, ListaHorarios } from "@/components/Ubicacion";
+import { LuzVentana } from "@/components/LuzVentana";
 
 export const metadata: Metadata = {
   title: { absolute: textos.meta.inicio },
@@ -26,8 +27,10 @@ export default function Inicio() {
 
   return (
     <>
-      {/* Primera pantalla: el logo como h1 y el índice de servicios destacados. */}
-      <div className="contenedor grid grid-cols-[minmax(0,1fr)] items-center gap-x-[var(--gap-columns)] gap-y-10 pt-8 pb-seccion md:pt-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      {/* Primera pantalla: el logo como h1 y el índice de servicios destacados, bajo la luz de ventana. */}
+      <div className="relative isolate overflow-clip">
+      <LuzVentana />
+      <div className="contenedor relative z-10 grid grid-cols-[minmax(0,1fr)] items-center gap-x-[var(--gap-columns)] gap-y-10 pt-8 pb-seccion md:pt-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div>
           {/* El PNG tiene fondo blanco: va sobre una etiqueta blanca. En móvil ocupa todo el ancho. */}
           <h1 className="etiqueta -mx-4 max-w-none rounded-none px-3 py-5 sm:mx-0 sm:max-w-[36rem] sm:rounded-card sm:px-8 sm:py-7">
@@ -47,9 +50,9 @@ export default function Inicio() {
               <li key={servicio.slug} className="border-t border-rule first:border-t-0">
                 <Link
                   href={`/servicios/${servicio.slug}`}
-                  className="enlace-titulo flex min-h-14 flex-col justify-center py-3 font-display text-title font-bold tracking-tight"
+                  className="indice-enlace flex min-h-14 items-center py-3 font-display text-title font-bold tracking-tight no-underline"
                 >
-                  {servicio.nombre}
+                  <span className="enlace-titulo">{servicio.nombre}</span>
                 </Link>
               </li>
             ))}
@@ -58,6 +61,7 @@ export default function Inicio() {
             <EnlaceTexto href="/servicios">{textos.verTodosServicios}</EnlaceTexto>
           </div>
         </div>
+      </div>
       </div>
 
       <Seccion
