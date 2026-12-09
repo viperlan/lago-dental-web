@@ -44,63 +44,65 @@ export default async function PaginaServicio({ params }: PageProps<"/servicios/[
     : [];
 
   return (
-    <article className="mx-auto max-w-contenido px-5 pt-12 pb-seccion md:pt-16">
-      <div className="max-w-lectura">
-        <p className="text-texto-suave">{servicio.especialidad}</p>
-        <h1 className="mt-1 text-4xl font-semibold md:text-5xl">{servicio.nombre}</h1>
-        <p className="mt-4 text-lg">{servicio.resumen}</p>
+    <article className="contenedor pt-14 pb-seccion md:pt-20">
+      <header className="max-w-[48rem]">
+        <h1>{servicio.nombre}</h1>
+        <p className="mt-5">
+          <span className="pastilla pastilla-fija">{servicio.especialidad}</span>
+        </p>
+        <p className="mt-5 max-w-[44ch] text-lead text-ink-2">{servicio.resumen}</p>
+      </header>
 
-        {!servicio.revisado && (
-          <div className="mt-6">
-            <AvisoBorrador />
-          </div>
-        )}
+      <div className="mt-12 grid grid-cols-[minmax(0,1fr)] items-start gap-x-[var(--gap-columns)] gap-y-12 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)]">
+        <div>
+          {!servicio.revisado && <AvisoBorrador />}
 
-        {apartados.length > 0 ? (
-          <div className="mt-10 space-y-8">
-            {apartados.map((a) => (
-              <section key={a.titulo}>
-                <h2 className="text-2xl font-semibold">{a.titulo}</h2>
-                <p className="mt-2">{a.texto}</p>
-              </section>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-10 text-texto-suave">{textos.explicacionPendiente}</p>
-        )}
-
-        <div className="mt-10">
-          <NotaEvaluacion />
-        </div>
-
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold">{textos.servicio.profesionales}</h2>
-          {profesionales.length > 0 ? (
-            <ul className="mt-2">
-              {profesionales.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/equipo#${p.slug}`}
-                    className="inline-flex min-h-12 items-center underline underline-offset-4"
-                  >
-                    {p.nombre}, {p.especialidad}
-                  </Link>
-                </li>
+          {apartados.length > 0 ? (
+            <div className="mt-4">
+              {apartados.map((a) => (
+                <section key={a.titulo} className="border-b border-rule py-8">
+                  <h2 className="text-2xl">{a.titulo}</h2>
+                  <p className="mt-3">{a.texto}</p>
+                </section>
               ))}
-            </ul>
+            </div>
           ) : (
-            <p className="mt-2 text-texto-suave">{textos.servicio.sinProfesionales}</p>
+            <p className="mt-10 text-muted">{textos.explicacionPendiente}</p>
           )}
-        </section>
 
-        <BotonWhatsApp
-          className="mt-10"
-          mensaje={textos.mensajeWhatsAppServicio(servicio.nombre)}
-        />
+          <div className="mt-10">
+            <NotaEvaluacion />
+          </div>
 
-        <div className="mt-8">
-          <EnlaceTexto href="/servicios">{textos.servicio.volver}</EnlaceTexto>
+          <div className="mt-8">
+            <EnlaceTexto href="/servicios">{textos.servicio.volver}</EnlaceTexto>
+          </div>
         </div>
+
+        <aside className="bandeja px-5 py-8 sm:px-8 lg:sticky lg:top-32">
+          <section>
+            <h2 className="text-2xl">{textos.servicio.profesionales}</h2>
+            {profesionales.length > 0 ? (
+              <ul className="mt-3">
+                {profesionales.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/equipo#${p.slug}`} className="enlace">
+                      {p.nombre}, {p.especialidad}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-muted">{textos.servicio.sinProfesionales}</p>
+            )}
+          </section>
+
+          <BotonWhatsApp
+            className="mt-8 w-full sm:w-auto"
+            variante="compacto"
+            mensaje={textos.mensajeWhatsAppServicio(servicio.nombre)}
+          />
+        </aside>
       </div>
     </article>
   );

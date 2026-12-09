@@ -1,100 +1,177 @@
+/* Hallmark · shape: Marquee Hero (draw f3610d; photo band, free times and a separate hours section swapped out, see Picks) · genre: modern-minimal · theme: Dose (deal 1/3, seed dental-clinic-ecuador-who-4512·171c2da2·2026-12-09·r0) · redesign: full
+ * hero: Index (/), Settled (inner pages) · nav: floating pill · footer: mast · imagery: none, the client's logo only · signature: the gold logo set large on a white label beside the treatments index · dose: white ground, brand bronze for the green, tints cut to cream, no window light, static grain
+ * axes: light/grotesk-sans/chromatic-bronze · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S3 R5 V4 · weakest: S, every fact is still a placeholder; led with the real logo and the real treatments, nothing invented to fill */
 @import "tailwindcss";
-
-/*
-  Tokens del sitio. Paleta neutra provisional: los colores de marca llegarán
-  con el logo del consultorio. Cambie los valores aquí y se aplican en todo el sitio.
-  Contrastes (sobre --fondo): --texto ≈ 16:1, --texto-suave ≈ 7:1,
-  --acento-texto sobre --acento ≈ 11:1 (todos cumplen AA).
-*/
-:root {
-  --fondo: #faf8f5;
-  --superficie: #ffffff;
-  --superficie-suave: #f1eee9;
-  --texto: #1c1b19;
-  --texto-suave: #57534e;
-  --borde: #d6d1ca;
-  --acento: #2e3d45;
-  --acento-hover: #1f2b31;
-  --acento-texto: #ffffff;
-  --foco: #1a56b8;
-  --aviso-fondo: #fff4d6;
-  --aviso-texto: #5c4100;
-}
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 @theme inline {
-  --color-fondo: var(--fondo);
-  --color-superficie: var(--superficie);
-  --color-superficie-suave: var(--superficie-suave);
-  --color-texto: var(--texto);
-  --color-texto-suave: var(--texto-suave);
-  --color-borde: var(--borde);
-  --color-acento: var(--acento);
-  --color-acento-hover: var(--acento-hover);
-  --color-acento-texto: var(--acento-texto);
-  --color-foco: var(--foco);
-  --color-aviso-fondo: var(--aviso-fondo);
-  --color-aviso-texto: var(--aviso-texto);
-
-  --font-titulos: var(--font-fraunces), Georgia, serif;
-  --font-cuerpo: var(--font-atkinson), system-ui, sans-serif;
-  --font-sans: var(--font-cuerpo);
-
-  /* Escala tipográfica: cuerpo mínimo 18 px. */
-  --text-base: 1.125rem;
-  --text-base--line-height: 1.65;
-  --text-lg: 1.25rem;
-  --text-lg--line-height: 1.6;
-  --text-sm: 1rem;
-  --text-sm--line-height: 1.55;
-
-  /* Espaciado y anchos */
-  --spacing-seccion: 4rem;
-  --spacing-seccion-lg: 6rem;
-  --container-contenido: 72rem;
-  --container-lectura: 40rem;
-  --radius-control: 0.5rem;
-  --radius-tarjeta: 0.75rem;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-outlier);
 }
 
-html {
-  background: var(--fondo);
-  color: var(--texto);
-  -webkit-text-size-adjust: 100%;
+@utility contenedor {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
-body {
-  font-family: var(--font-cuerpo);
-  font-size: 1.125rem;
-  line-height: 1.65;
+@utility pb-seccion {
+  padding-bottom: var(--section-gap);
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-titulos);
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-/* Foco visible y consistente para teclado. */
-:focus-visible {
-  outline: 3px solid var(--foco);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+@layer components {
+  /* Botón moldeado: bronce plano con borde inferior, se hunde al presionar. */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 52px;
+    padding-inline: var(--space-lg);
+    border-radius: var(--radius-input);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--text-md);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--glint) 22%, transparent),
+      0 0 0 1px var(--color-accent-deep),
+      0 3px 0 var(--color-accent-deep);
+    transition:
+      transform var(--dur-micro) var(--ease-out),
+      background-color var(--dur-micro) var(--ease-out),
+      box-shadow var(--dur-micro) var(--ease-out);
   }
-}
+  .boton:hover {
+    background: var(--color-accent-deep);
+  }
+  .boton:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 1px var(--color-accent-deep);
+  }
+  .boton:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+    transition: none;
+  }
+  .boton-grande {
+    min-height: 56px;
+    padding-inline: var(--space-xl);
+    font-size: var(--text-lg);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  /* Botón claro, para la segunda acción (llamar). */
+  .boton-claro {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow:
+      0 0 0 1px var(--color-control-rim),
+      0 3px 0 var(--color-control-rim);
+  }
+  .boton-claro:hover {
+    background: var(--color-tray);
+  }
+  .boton-claro:active {
+    box-shadow: 0 0 0 1px var(--color-control-rim);
+  }
+
+  /* Bandeja: superficie crema con brillo arriba y sombra interior al pie. */
+  .bandeja {
+    border-radius: var(--radius-card);
+    background: var(--color-tray);
+    box-shadow:
+      inset 0 1.5px 0 var(--glint),
+      inset 0 -24px 36px -28px color-mix(in oklab, var(--color-gold) 40%, transparent),
+      0 0 0 1px var(--color-rule);
+  }
+
+  /* Etiqueta: papel blanco elevado. El logo (fondo blanco opaco) va siempre sobre ella. */
+  .etiqueta {
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lift), 0 0 0 1px var(--color-rule);
+  }
+
+  /* Enlace de texto en bronce con objetivo táctil de 48 px. */
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .enlace:hover {
+    color: var(--color-accent-deep);
+    text-decoration-thickness: 2px;
+  }
+  .enlace:active {
+    color: var(--color-ink);
+  }
+
+  /* Enlace que es título (servicio, profesional). */
+  .enlace-titulo {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .enlace-titulo:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+  .enlace-titulo:active {
+    color: var(--color-accent-deep);
+  }
+
+  /* Pastilla: servicio enlazado o especialidad. */
+  .pastilla {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-md);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-md);
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 0 0 1px var(--color-control-rim);
+    transition:
+      background-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
+  }
+  a.pastilla:hover {
+    background: var(--color-tray);
+    color: var(--color-accent-deep);
+  }
+  a.pastilla:active {
+    background: var(--color-cream);
+  }
+  .pastilla-fija {
+    min-height: 0;
+    padding-block: var(--space-xs);
+    background: var(--color-cream);
+    box-shadow: none;
+    color: var(--color-accent-deep);
+  }
+
+  /* Horarios y teléfono: DM Mono, como en una etiqueta de farmacia. */
+  .dato {
+    font-family: var(--font-outlier);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
   }
 }

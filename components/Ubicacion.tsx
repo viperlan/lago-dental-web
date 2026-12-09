@@ -1,14 +1,14 @@
 import { clinica } from "@/lib/clinica";
 import { textos } from "@/lib/textos";
 
-/** Lista de horarios del consultorio. */
+/** Lista de horarios del consultorio; las horas van en DM Mono. */
 export function ListaHorarios() {
   return (
     <dl className="space-y-1">
       {clinica.horarios.map((h) => (
-        <div key={h.dias} className="flex flex-wrap gap-x-2">
+        <div key={h.dias} className="flex flex-wrap gap-x-3">
           <dt className="font-semibold">{h.dias}:</dt>
-          <dd>{h.horas}</dd>
+          <dd className="dato">{h.horas}</dd>
         </div>
       ))}
     </dl>
@@ -29,13 +29,10 @@ export function Direccion() {
 /** Enlace "Cómo llegar" a Google Maps, o aviso si aún no existe. */
 export function EnlaceComoLlegar() {
   if (!clinica.googleMapsUrl) {
-    return <p className="text-texto-suave">{textos.comoLlegarPendiente}</p>;
+    return <p className="text-muted">{textos.comoLlegarPendiente}</p>;
   }
   return (
-    <a
-      href={clinica.googleMapsUrl}
-      className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4"
-    >
+    <a href={clinica.googleMapsUrl} className="enlace">
       {textos.comoLlegar}
     </a>
   );

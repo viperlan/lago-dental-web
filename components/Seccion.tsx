@@ -4,25 +4,25 @@ type Props = {
   id: string;
   titulo: string;
   intro?: string;
-  fondo?: "normal" | "suave";
+  /** Contenido a la derecha del título en escritorio (por ejemplo, un enlace). */
+  aparte?: ReactNode;
   children: ReactNode;
 };
 
-/** Bloque de página con título h2 y espaciado vertical consistente. */
-export function Seccion({ id, titulo, intro, fondo = "normal", children }: Props) {
+/** Bloque de página con título h2: cabecera a dos columnas y el contenido debajo. */
+export function Seccion({ id, titulo, intro, aparte, children }: Props) {
   const idTitulo = `${id}-titulo`;
   return (
-    <section
-      id={id}
-      aria-labelledby={idTitulo}
-      className={`py-seccion md:py-seccion-lg ${fondo === "suave" ? "bg-superficie-suave" : ""}`}
-    >
-      <div className="mx-auto max-w-contenido px-5">
-        <h2 id={idTitulo} className="text-3xl font-semibold md:text-4xl">
-          {titulo}
-        </h2>
-        {intro && <p className="mt-3 max-w-lectura text-texto-suave">{intro}</p>}
-        <div className="mt-8">{children}</div>
+    <section id={id} aria-labelledby={idTitulo} className="pb-seccion">
+      <div className="contenedor">
+        <div className="grid items-end gap-x-[var(--gap-columns)] gap-y-4 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <h2 id={idTitulo}>{titulo}</h2>
+            {intro && <p className="mt-4 max-w-[44ch] text-lead text-ink-2">{intro}</p>}
+          </div>
+          {aparte && <div>{aparte}</div>}
+        </div>
+        <div className="mt-10 md:mt-12">{children}</div>
       </div>
     </section>
   );

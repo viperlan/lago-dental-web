@@ -1,0 +1,90 @@
+/*
+  Tokens de Lago Dental, sobre la base del tema Dose de Hallmark.
+  Colores de marca medidos del logo; el verde del tema se reemplazó por el bronce.
+  Contrastes medidos (WCAG 2):
+    tinta    #241c13  sobre papel 15.6 · blanco 16.8 · bandeja 14.6 · crema 13.6
+    suave    #5f5446  sobre papel 6.9  · blanco 7.4  · bandeja 6.4  · crema 6.0
+    bronce   #955100  sobre papel 5.6  · blanco 6.1  · bandeja 5.3  · crema 4.9
+    bronce oscuro #72400e sobre papel 7.9 · blanco 8.6 · bandeja 7.5 · crema 6.9
+    blanco sobre bronce 6.1 · blanco sobre bronce oscuro 8.6
+    borde de control #8a7760 sobre papel 4.0 y sobre blanco 4.3 (contorno, no texto)
+  Oro medio, oro claro y crema dorada nunca llevan texto encima como color de letra.
+*/
+@theme static {
+  /* Escala tipográfica: el cuerpo nunca baja de 18 px (CLAUDE.md). */
+  --text-xs: 1rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.55;
+  --text-md: 1.125rem;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.5625rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 1.953rem;
+  --text-2xl--line-height: 1.2;
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem);
+  --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2vw + 1.25rem, 3rem);
+  --text-title: clamp(1.375rem, 0.6vw + 1.15rem, 1.75rem);
+  --text-lead: clamp(1.25rem, 0.35vw + 1.125rem, 1.5rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Neutros cálidos */
+  --color-paper: #faf6ee;
+  --color-surface: #ffffff;
+  --color-tray: #f8efd6;
+  --color-ink: #241c13;
+  --color-ink-2: #3d3226;
+  --color-muted: #5f5446;
+  --color-rule: #e2d6c0;
+  --color-control-rim: #8a7760;
+
+  /* Marca */
+  --color-accent: #955100;
+  --color-accent-deep: #72400e;
+  --color-accent-ink: #ffffff;
+  --color-gold: #b4771a;
+  --color-gold-light: #d79f29;
+  --color-cream: #f6e7b3;
+  --color-focus: #72400e;
+
+  --font-display: var(--font-schibsted), "Schibsted Grotesk", ui-sans-serif, sans-serif;
+  --font-body: var(--font-instrument), "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --shadow-lift: 0 1px 1px oklch(30% 0.03 60 / 0.1), 8px 18px 28px -14px oklch(36% 0.05 60 / 0.22), 18px 40px 60px -30px oklch(40% 0.06 60 / 0.2);
+  --tracking-display: -0.025em;
+
+  --container-contenido: 75rem;
+  --container-lectura: 40rem;
+}
+
+:root {
+  color-scheme: light;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --container: 75rem;
+  --gutter: 48px;
+  --gap-columns: 40px;
+  --section-gap: 112px;
+  --glint: #ffffff;
+  --display-weight: 700;
+  /* Grano de fibra del papel: ruido estático, sin color propio, a opacidad mínima. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 88px; --gap-columns: 32px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 24px; } }

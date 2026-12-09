@@ -14,7 +14,7 @@ export type RedSocial = {
 };
 
 export type Logo = {
-  /** Ruta dentro de public/, por ejemplo "/logo/lago-dental.svg". */
+  /** Ruta dentro de public/, por ejemplo "/logo/logo.png". */
   src: string;
   ancho: number;
   alto: number;
@@ -24,6 +24,8 @@ export type Clinica = {
   nombre: string;
   /** null mientras no se entregue el logo: se muestra el nombre en texto. */
   logo: Logo | null;
+  /** Solo el símbolo (sin texto), para el encabezado junto al nombre. */
+  icono: Logo | null;
   eslogan: string;
   descripcion: string;
   direccion: string;
@@ -53,7 +55,9 @@ export type Clinica = {
 
 export const clinica: Clinica = {
   nombre: "Lago Dental",
-  logo: null,
+  // Logo entregado por el consultorio. Fondo blanco opaco: usar solo sobre superficies blancas.
+  logo: { src: "/logo/logo.png", ancho: 1200, alto: 413 },
+  icono: { src: "/logo/icono.png", ancho: 512, alto: 512 },
   eslogan: "Eslogan por definir",
   descripcion: "Descripción breve del consultorio por definir.",
   direccion: "Dirección por definir",

@@ -14,7 +14,7 @@ export function NavEnlaces() {
 
   return (
     <nav aria-label={textos.navegacionPrincipal} className="w-full md:w-auto">
-      <ul className="-mx-3 flex flex-wrap gap-x-1">
+      <ul className="flex flex-wrap justify-between sm:justify-start sm:gap-x-1">
         {navegacion.map((item) => {
           const activo = estaActivo(ruta, item.href);
           return (
@@ -22,10 +22,10 @@ export function NavEnlaces() {
               <Link
                 href={item.href}
                 aria-current={activo ? "page" : undefined}
-                className={`inline-flex min-h-12 items-center rounded-control px-3 underline-offset-[6px] hover:underline ${
+                className={`inline-flex min-h-12 items-center rounded-input px-1.5 whitespace-nowrap sm:px-3 decoration-2 underline-offset-[8px] transition-colors hover:text-ink hover:underline active:text-accent-deep ${
                   activo
-                    ? "font-semibold text-texto underline decoration-2"
-                    : "text-texto-suave"
+                    ? "font-semibold text-ink underline decoration-accent"
+                    : "text-muted decoration-gold"
                 }`}
               >
                 {item.etiqueta}
