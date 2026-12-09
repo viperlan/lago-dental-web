@@ -32,6 +32,11 @@ export type Clinica = {
   /** Enlace "Cómo llegar" de Google Maps. null mientras no se entregue. */
   googleMapsUrl: string | null;
   horarios: Horario[];
+  /**
+   * Horarios en formato schema.org para los datos estructurados,
+   * por ejemplo ["Mo-Fr 09:00-18:00", "Sa 09:00-13:00"]. Vacío si no se conocen.
+   */
+  horariosSchema: string[];
   /** Teléfono tal como se muestra al paciente. */
   telefonoVisible: string;
   /** Teléfono en formato internacional para el enlace tel: (solo + y dígitos). */
@@ -56,6 +61,7 @@ export const clinica: Clinica = {
   pais: "Ecuador",
   googleMapsUrl: null,
   horarios: [{ dias: "Días por definir", horas: "Horario por definir" }],
+  horariosSchema: [],
   telefonoVisible: "Teléfono por definir",
   telefonoEnlace: "+593900000000",
   whatsapp: "593900000000",

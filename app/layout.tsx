@@ -5,6 +5,7 @@ import { textos } from "@/lib/textos";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BarraWhatsAppMovil } from "@/components/BotonWhatsApp";
+import { DatosEstructurados } from "@/components/DatosEstructurados";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
     template: `%s | ${clinica.nombre}`,
   },
   description: textos.meta.descripcion,
+  // Con datos de relleno, nadie debe indexar el sitio.
+  ...(!clinica.datosConfirmados && { robots: { index: false, follow: false } }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <BarraWhatsAppMovil />
+        <DatosEstructurados />
       </body>
     </html>
   );
