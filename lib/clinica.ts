@@ -1,0 +1,68 @@
+// Datos generales del consultorio.
+// IMPORTANTE: todo lo marcado "por definir" es relleno. Reemplácelo con los
+// datos que entregue el consultorio y cambie datosConfirmados a true solo
+// cuando todo esté verificado (activa la indexación y los datos estructurados).
+
+export type Horario = {
+  dias: string;
+  horas: string;
+};
+
+export type RedSocial = {
+  nombre: string;
+  url: string;
+};
+
+export type Clinica = {
+  nombre: string;
+  eslogan: string;
+  descripcion: string;
+  direccion: string;
+  ciudad: string;
+  pais: string;
+  /** Enlace "Cómo llegar" de Google Maps. null mientras no se entregue. */
+  googleMapsUrl: string | null;
+  horarios: Horario[];
+  /** Teléfono tal como se muestra al paciente. */
+  telefonoVisible: string;
+  /** Teléfono en formato internacional para el enlace tel: (solo + y dígitos). */
+  telefonoEnlace: string;
+  /** Número de WhatsApp en formato internacional, solo dígitos, para wa.me. */
+  whatsapp: string;
+  correo: string;
+  redes: RedSocial[];
+  /** URL pública del sitio (sitemap, robots y metadatos). */
+  sitioUrl: string;
+  /** false mientras haya datos de relleno: el sitio sale con noindex y sin JSON-LD. */
+  datosConfirmados: boolean;
+};
+
+export const clinica: Clinica = {
+  nombre: "Lago Dental",
+  eslogan: "Eslogan por definir",
+  descripcion: "Descripción breve del consultorio por definir.",
+  direccion: "Dirección por definir",
+  ciudad: "Ciudad por definir",
+  pais: "Ecuador",
+  googleMapsUrl: null,
+  horarios: [{ dias: "Días por definir", horas: "Horario por definir" }],
+  telefonoVisible: "Teléfono por definir",
+  telefonoEnlace: "+593900000000",
+  whatsapp: "593900000000",
+  correo: "correo-por-definir@example.com",
+  // Ejemplo de formato: { nombre: "Facebook", url: "https://..." }
+  redes: [],
+  // Dominio reservado (.example) hasta tener el dominio real.
+  sitioUrl: "https://lago-dental.example",
+  datosConfirmados: false,
+};
+
+/** Enlace wa.me con un mensaje prellenado. */
+export function enlaceWhatsApp(mensaje: string): string {
+  return `https://wa.me/${clinica.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+}
+
+/** Enlace tel: para llamar al consultorio. */
+export function enlaceTelefono(): string {
+  return `tel:${clinica.telefonoEnlace}`;
+}
