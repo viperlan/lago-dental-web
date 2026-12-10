@@ -42,7 +42,15 @@ Next.js (la versión que instale `create-next-app@latest`; confírmala en `packa
 - Tipografía: elige una pareja con personalidad, no las opciones por defecto de siempre. Texto de cuerpo de al menos 18 px, líneas de menos de 80 caracteres.
 - Accesibilidad: contraste AA, foco visible, objetivos táctiles grandes, respeta `prefers-reduced-motion`, jerarquía de títulos correcta, `lang="es"`.
 - Mobile-first. Prueba a 375 px y a 1280 px.
-- Movimiento permitido si es sobrio: entrada escalonada de la primera pantalla (una vez, menos de 700 ms); aparición de secciones al hacer scroll (una vez); elevación de 4 px y flecha que se desplaza en tarjetas y enlaces; botones con respuesta al presionar. Solo `transform` y `opacity`. Sin carruseles automáticos, parallax ni animaciones en bucle. Respeta `prefers-reduced-motion` (todo estático). El contenido debe verse completo si JS falla: oculta solo después de hidratar. Sin librerías de animación: CSS más un componente cliente pequeño con IntersectionObserver.
+- Movimiento: el sitio puede ser dinámico y moderno. Se permiten entradas escalonadas, aparición al hacer scroll, microinteracciones, animaciones ambientales en bucle en elementos decorativos (brillo del ícono dorado, flotación suave, anillos, fondos animados con CSS), parallax suave de hasta 24 px y textos decorativos que se desplazan despacio. Límites que no se negocian:
+  1. Con prefers-reduced-motion: reduce, todo queda estático, sin excepción.
+  2. Toda animación que arranque sola y dure más de 5 segundos lleva un botón visible "Pausar animación", o se detiene sola a los 5 segundos.
+  3. Nada parpadea más de 3 veces por segundo ni cambia bruscamente de luz en zonas grandes.
+  4. Solo transform, opacity y filtros sencillos; no animar el layout. CSS puro; las librerías de animación solo con mi aprobación.
+  5. Las animaciones se pausan cuando salen de pantalla o la pestaña no está visible.
+  6. Máximo 2 animaciones a la vez en pantalla. Debe verse fluido con la CPU a 4× más lenta en las herramientas del navegador.
+  7. El contenido nunca depende de la animación: se ve completo sin JavaScript.
+  8. Sin secuestrar el scroll, sin carruseles automáticos de contenido importante y sin sonido.
 - Botón de agendar por WhatsApp (enlace `wa.me` con texto prellenado) siempre visible, y enlace `tel:` en contacto.
 - No cambies el concepto ni los textos sin que te lo pida. Si algo es decisión de diseño, pregunta.
 
@@ -52,3 +60,4 @@ Next.js (la versión que instale `create-next-app@latest`; confírmala en `packa
 - No instales dependencias sin preguntar antes.
 - Si agregan formularios que guarden datos, se necesita política de privacidad y cumplir la ley de protección de datos personales de Ecuador: no lo hagas sin que se pida.
 - Commits pequeños, en español, uno por cambio con sentido.
+
