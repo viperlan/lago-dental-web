@@ -16,7 +16,7 @@ export default function PaginaEquipo() {
   return (
     <>
       <EncabezadoPagina titulo={textos.equipo.titulo} intro={textos.equipo.intro} />
-      <div className="bg-tint py-seccion">
+      <div className="banda-interior bg-tint">
         <ul className="contenedor grid gap-6 lg:grid-cols-2">
           {profesionales.map((p) => (
             <li key={p.slug} className="revelar">

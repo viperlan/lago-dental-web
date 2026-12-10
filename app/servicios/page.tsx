@@ -13,7 +13,7 @@ export default function PaginaServicios() {
   return (
     <>
       <EncabezadoPagina titulo={textos.servicios.titulo} intro={textos.servicios.intro} />
-      <div className="bg-tint py-seccion">
+      <div className="banda-interior bg-tint">
         <div className="contenedor space-y-16 md:space-y-20">
           {serviciosPorEspecialidad().map((grupo) => (
             <section key={grupo.especialidad} aria-label={grupo.especialidad} className="revelar">

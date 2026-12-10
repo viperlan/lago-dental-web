@@ -100,13 +100,13 @@ export default function Inicio() {
           {textos.comoAgendar.pasos.map((texto, i) => {
             const Icono = iconosPasos[i];
             return (
-              <li key={texto} className="tarjeta flex items-start gap-5 p-6 sm:p-7">
-                <span className="chip-icono">
-                  <Icono />
-                </span>
-                <div>
-                  <span className="font-display text-3xl leading-none font-bold text-accent">{i + 1}</span>
-                  <h3 className="mt-2">{texto}</h3>
+              <li key={texto} className="tarjeta p-6 sm:p-7">
+                <span className="font-display text-3xl leading-none font-bold text-accent">{i + 1}</span>
+                <div className="mt-4 flex items-center gap-4">
+                  <span className="chip-icono shrink-0">
+                    <Icono />
+                  </span>
+                  <h3>{texto}</h3>
                 </div>
               </li>
             );

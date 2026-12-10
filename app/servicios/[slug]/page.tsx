@@ -71,7 +71,7 @@ export default async function PaginaServicio({ params }: PageProps<"/servicios/[
         </p>
       </header>
 
-      <div className="bg-tint py-seccion">
+      <div className="banda-interior bg-tint">
         <div className="contenedor grid grid-cols-[minmax(0,1fr)] items-start gap-x-[var(--gap-columns)] gap-y-8 lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)]">
           <div className="revelar">
             {apartados.length > 0 ? (

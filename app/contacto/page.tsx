@@ -27,7 +27,7 @@ export default function PaginaContacto() {
   return (
     <>
       <EncabezadoPagina titulo={textos.contacto.titulo} intro={textos.contacto.intro} />
-      <div className="bg-tint py-seccion">
+      <div className="banda-interior bg-tint">
         <div className="contenedor grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {/* Las dos formas de pedir cita, con botones grandes. */}
           <div className="tarjeta revelar px-6 py-9 sm:px-10 sm:py-10">

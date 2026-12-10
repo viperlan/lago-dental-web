@@ -2,6 +2,12 @@
  * hero: Stage (/), Settled (inner pages) · nav: floating glass pill that compacts on scroll, animated active indicator · footer: mast · imagery: one photo slot in the hero (soft bronze shape with the icon until a photo exists) · signature: the logo's own words as the headline beside the photo slot · dose: light surfaces, pill controls, no grain, no window light
  * axes: light/grotesk-sans/chromatic-bronze · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V4 · weakest: S, still no photographs or real contact data; the headline uses the logo's words and the cards carry the real services and professionals */
+/* Hallmark · waive 44c · the home Stage hero fills the screen with its 600px photo slot; servicios, equipo and contacto open with a Settled page header · a consultorio's inner pages are reference pages, the patient comes for the content right below the title */
+/* Hallmark · waive 77 · inner pages keep the reading column under 80 characters per line, as CLAUDE.md asks · the mass on servicios, equipo and contacto is the white cards on the tint band, not wider text */
+/* Hallmark · waive 78 · inner-page h2s title blocks inside a card (¿Qué es?, Teléfono, each especialidad) · they are labels for patients reading one treatment, not page sections that compete with the h1 */
+/* Hallmark · waive 49b · service names come from lib/servicios.ts (Extracción de terceros molares) and may not be shortened · in the narrow equipo card wrapping beats overflow at 320px */
+/* Hallmark · waive 59 · on a servicio page ¿Qué es? and its siblings are subsections inside one card, divided by a rule · the section gap applies between bands, not inside the treatment text */
+/* Hallmark · answered F19 · Instrument Sans 400 body, 500 tags and links, 600 nav, Schibsted 700 heads · the 500 step keeps tags readable at 16px for older patients without shouting */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -23,6 +29,12 @@
 }
 
 @utility pb-seccion {
+  padding-bottom: var(--section-gap);
+}
+
+/* Banda de contenido de las páginas interiores: arranca cerca del encabezado. */
+@utility banda-interior {
+  padding-top: var(--space-xl);
   padding-bottom: var(--section-gap);
 }
 
