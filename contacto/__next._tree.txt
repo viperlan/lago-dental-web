@@ -1,0 +1,8 @@
+:HL["/lago-dental-web/_next/static/chunks/3kz_j7xh2-4k7.css","style"]
+:HL["/lago-dental-web/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lago-dental-web/_next/static/media/467d74c575973452-s.p.2q7_q6yend2ai.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lago-dental-web/_next/static/media/522a2e4c2bae36d4-s.p.008rxkthns00w.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/lago-dental-web/_next/static/media/7e75aa585bf80471.p.0uclrktt8h78d.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"contacto","h":64,"c":"$Q2"}]]
+0:{"b":"Ei4jYYplUXhOKGHYH9Cuz","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

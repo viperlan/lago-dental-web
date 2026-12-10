@@ -1,0 +1,4 @@
+:HL["/lago-dental-web/_next/static/chunks/3kz_j7xh2-4k7.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"Ei4jYYplUXhOKGHYH9Cuz","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
