@@ -28,21 +28,21 @@ export default function PaginaContacto() {
     <>
       <EncabezadoPagina titulo={textos.contacto.titulo} intro={textos.contacto.intro} />
       <div className="banda-interior bg-tint">
-        <div className="contenedor grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          {/* Las dos formas de pedir cita, con botones grandes. */}
-          <div className="tarjeta revelar px-6 py-9 sm:px-10 sm:py-10">
+        <div className="contenedor revelar grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          {/* Las dos formas de pedir cita: botones del mismo ancho y alto, a todo el ancho. */}
+          <div className="tarjeta tarjeta-cierre">
             <Bloque titulo={textos.contacto.whatsapp}>
-              <BotonWhatsApp className="mt-2" />
+              <BotonWhatsApp className="mt-2 w-full" />
             </Bloque>
             <Bloque titulo={textos.contacto.telefono}>
               <p>
                 <Telefono />
               </p>
-              <BotonLlamar className="boton-grande mt-3" />
+              <BotonLlamar className="boton-grande mt-3 w-full" />
             </Bloque>
           </div>
 
-          <div className="tarjeta revelar px-6 py-9 sm:px-10 sm:py-10">
+          <div className="tarjeta tarjeta-cierre">
             <Bloque titulo={textos.contacto.direccion}>
               <Direccion />
               <div className="mt-1">

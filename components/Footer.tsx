@@ -39,7 +39,7 @@ export function Footer() {
             <ul className="mt-2">
               {navegacion.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="enlace font-medium">
+                  <Link href={item.href} className="enlace">
                     {item.etiqueta}
                   </Link>
                 </li>

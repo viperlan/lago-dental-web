@@ -183,7 +183,7 @@ export function BotonLlamar({ className = "" }: { className?: string }) {
     <a href={enlaceTelefono()} className={`boton boton-secundario ${className}`}>
       {textos.botonLlamar}
       {!esMarcador(clinica.telefonoVisible) && (
-        <span className="dato font-medium">{clinica.telefonoVisible}</span>
+        <span className="dato">{clinica.telefonoVisible}</span>
       )}
     </a>
   );

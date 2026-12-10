@@ -1,13 +1,13 @@
 /* Hallmark · shape: Stage hero over card grids (second pass, rediseno-moderno, by request) · genre: modern-minimal · theme: Dose base restyled light and clean (by request) · redesign: full
  * hero: Stage (/), Settled (inner pages) · nav: floating glass pill that compacts on scroll, animated active indicator · footer: mast · imagery: one photo slot in the hero (soft bronze shape with the icon until a photo exists) · signature: the logo's own words as the headline beside the photo slot · dose: light surfaces, pill controls, no grain, no window light
- * axes: light/grotesk-sans/chromatic-bronze · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+ * type: Jost 600 heads, Nunito Sans body, DM Mono only for hours and phone (by request) · closing cards: one treatment, equal height, actions anchored to the bottom
+ * axes: light/geometric-sans/chromatic-bronze · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V4 · weakest: S, still no photographs or real contact data; the headline uses the logo's words and the cards carry the real services and professionals */
 /* Hallmark · waive 44c · the home Stage hero fills the screen with its 600px photo slot; servicios, equipo and contacto open with a Settled page header · a consultorio's inner pages are reference pages, the patient comes for the content right below the title */
 /* Hallmark · waive 77 · inner pages keep the reading column under 80 characters per line, as CLAUDE.md asks · the mass on servicios, equipo and contacto is the white cards on the tint band, not wider text */
 /* Hallmark · waive 78 · inner-page h2s title blocks inside a card (¿Qué es?, Teléfono, each especialidad) · they are labels for patients reading one treatment, not page sections that compete with the h1 */
 /* Hallmark · waive 49b · service names come from lib/servicios.ts (Extracción de terceros molares) and may not be shortened · in the narrow equipo card wrapping beats overflow at 320px */
 /* Hallmark · waive 59 · on a servicio page ¿Qué es? and its siblings are subsections inside one card, divided by a rule · the section gap applies between bands, not inside the treatment text */
-/* Hallmark · answered F19 · Instrument Sans 400 body, 500 tags and links, 600 nav, Schibsted 700 heads · the 500 step keeps tags readable at 16px for older patients without shouting */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -83,7 +83,7 @@
     outline-offset: 3px;
   }
   .boton-grande {
-    min-height: 56px;
+    min-height: 52px;
     padding-inline: 32px;
     font-size: var(--text-lg);
   }
@@ -101,6 +101,30 @@
     border-radius: var(--radius-card);
     background: var(--color-surface);
     box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-sm);
+  }
+
+  /* Tarjetas de cierre (ubicación y agendar): mismo tratamiento, misma altura en la fila,
+     contenido arriba y acciones ancladas abajo. Borde y sombra las separan del fondo blanco. */
+  .tarjeta-cierre {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-lg);
+    box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-md);
+  }
+  @media (min-width: 40rem) {
+    .tarjeta-cierre {
+      padding: var(--space-xl);
+    }
+  }
+  .titulo-tarjeta {
+    max-width: none;
+    font-size: var(--text-card);
+    line-height: 1.15;
+  }
+  .acciones-tarjeta {
+    margin-top: auto;
+    padding-top: var(--space-xl);
   }
 
   /* Tarjeta que es un enlace: se eleva 4 px y su sombra crece (capa ::after, solo opacidad). */
@@ -174,12 +198,12 @@
   .etiqueta-tag {
     display: inline-flex;
     align-items: center;
-    padding: calc(var(--space-xs) / 2) var(--space-sm);
+    padding: calc(var(--space-xs) * 0.75) var(--space-sm);
     border-radius: var(--radius-pill);
     background: var(--color-chip);
     color: var(--color-accent-deep);
     font-size: var(--text-sm);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.4;
   }
   .etiqueta-tag-borde {
@@ -231,7 +255,7 @@
     background: var(--color-slot);
     color: var(--color-accent-deep);
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: var(--tracking-display);
   }
 

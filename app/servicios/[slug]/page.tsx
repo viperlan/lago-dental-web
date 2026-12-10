@@ -109,7 +109,7 @@ export default async function PaginaServicio({ params }: PageProps<"/servicios/[
                       >
                         <span
                           aria-hidden="true"
-                          className="grid size-11 flex-none place-items-center rounded-full bg-chip font-display text-base font-bold text-accent-deep"
+                          className="grid size-11 flex-none place-items-center rounded-full bg-chip font-display text-base font-semibold text-accent-deep"
                         >
                           {iniciales(p.nombre)}
                         </span>

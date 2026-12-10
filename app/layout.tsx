@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Mono, Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
+import { DM_Mono, Jost, Nunito_Sans } from "next/font/google";
 import { clinica } from "@/lib/clinica";
 import { textos } from "@/lib/textos";
 import { Header } from "@/components/Header";
@@ -10,17 +10,17 @@ import { Revelar } from "@/components/Revelar";
 import "./globals.css";
 
 // Títulos.
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin", "latin-ext"],
-  weight: ["700"],
+  weight: ["600"],
 });
 
 // Texto de cuerpo.
-const instrument = Instrument_Sans({
-  variable: "--font-instrument",
+const nunitoSans = Nunito_Sans({
+  variable: "--font-nunito-sans",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600", "700"],
 });
 
 // Solo horarios y teléfono.
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${schibsted.variable} ${instrument.variable} ${dmMono.variable} antialiased`}
+      className={`${jost.variable} ${nunitoSans.variable} ${dmMono.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col pb-24 lg:pb-0">
         <a

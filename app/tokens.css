@@ -52,8 +52,8 @@
   --color-cream: #f6e7b3;
   --color-focus: #72400e;
 
-  --font-display: var(--font-schibsted), "Schibsted Grotesk", ui-sans-serif, sans-serif;
-  --font-body: var(--font-instrument), "Instrument Sans", ui-sans-serif, sans-serif;
+  --font-display: var(--font-jost), "Jost", ui-sans-serif, sans-serif;
+  --font-body: var(--font-nunito-sans), "Nunito Sans", ui-sans-serif, sans-serif;
   --font-outlier: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
 
   --radius-chip: 14px;
@@ -65,7 +65,10 @@
   --shadow-sm: 0 1px 2px oklch(30% 0.03 60 / 0.06), 0 4px 12px -2px oklch(30% 0.03 60 / 0.06);
   --shadow-md: 0 1px 2px oklch(30% 0.03 60 / 0.06), 0 8px 24px -6px oklch(30% 0.04 60 / 0.12);
   --shadow-lg: 0 2px 4px oklch(30% 0.03 60 / 0.06), 0 20px 44px -12px oklch(30% 0.05 60 / 0.2);
-  --tracking-display: -0.025em;
+  /* Jost es geométrica y abierta: tracking negativo leve, interlineado un poco más amplio. */
+  --tracking-display: -0.012em;
+  /* Títulos de tarjeta: 32 a 36 px, por debajo de los títulos de sección. */
+  --text-card: clamp(2rem, 0.4vw + 1.8rem, 2.25rem);
 }
 
 :root {
@@ -86,7 +89,7 @@
   --gap-columns: 32px;
   --section-gap: 112px;
   --glint: #ffffff;
-  --display-weight: 700;
+  --display-weight: 600;
   /* Cápsula translúcida del encabezado. */
   --header-glass: color-mix(in oklab, var(--color-surface) 82%, transparent);
 }

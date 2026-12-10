@@ -55,7 +55,7 @@ export default function PaginaEquipo() {
                   <ul className="mt-1 flex flex-wrap gap-x-5">
                     {serviciosDeProfesional(p).map((s) => (
                       <li key={s.slug}>
-                        <Link href={`/servicios/${s.slug}`} className="enlace font-medium">
+                        <Link href={`/servicios/${s.slug}`} className="enlace">
                           {s.nombre}
                         </Link>
                       </li>

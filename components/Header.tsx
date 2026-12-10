@@ -35,7 +35,7 @@ export function Header() {
           <div className="capsula flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-3 py-2 md:flex-nowrap lg:pr-2 lg:pl-3">
             <Link
               href="/"
-              className="inline-flex min-h-12 items-center gap-3 rounded-full pr-2 font-display text-xl font-bold tracking-tight whitespace-nowrap text-ink no-underline"
+              className="inline-flex min-h-12 items-center gap-3 rounded-full pr-2 font-display text-xl font-semibold whitespace-nowrap text-ink no-underline"
             >
               {clinica.icono && (
                 <Image

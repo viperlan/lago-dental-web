@@ -43,7 +43,7 @@ export default function Inicio() {
             {clinica.titularInicio}
           </h1>
           {!esMarcador(clinica.eslogan) && (
-            <p className="entrar mt-5 font-display text-2xl font-bold tracking-tight" style={paso(1)}>
+            <p className="entrar mt-5 font-display text-2xl font-semibold" style={paso(1)}>
               {clinica.eslogan}
             </p>
           )}
@@ -96,12 +96,12 @@ export default function Inicio() {
       </Seccion>
 
       <Seccion id="como-agendar" titulo={textos.comoAgendar.titulo}>
-        <ol className="grid gap-5 md:grid-cols-3">
+        <ol className="grid gap-5 lg:grid-cols-3">
           {textos.comoAgendar.pasos.map((texto, i) => {
             const Icono = iconosPasos[i];
             return (
               <li key={texto} className="tarjeta p-6 sm:p-7">
-                <span className="font-display text-3xl leading-none font-bold text-accent">{i + 1}</span>
+                <span className="font-display text-3xl leading-none font-semibold text-accent">{i + 1}</span>
                 <div className="mt-4 flex items-center gap-4">
                   <span className="chip-icono shrink-0">
                     <Icono />
@@ -146,14 +146,12 @@ export default function Inicio() {
       </Seccion>
 
       {/* Cierre: ubicación y horarios, y agendar otra vez. */}
-      <div className="bg-surface pb-seccion">
-        <div className="contenedor revelar grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <section
-            id="ubicacion"
-            aria-labelledby="ubicacion-titulo"
-            className="tarjeta bg-tint px-6 py-9 shadow-none sm:px-10 sm:py-11"
-          >
-            <h2 id="ubicacion-titulo">{textos.inicio.ubicacionTitulo}</h2>
+      <div className="bg-surface py-seccion">
+        <div className="contenedor revelar grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <section id="ubicacion" aria-labelledby="ubicacion-titulo" className="tarjeta tarjeta-cierre">
+            <h2 id="ubicacion-titulo" className="titulo-tarjeta">
+              {textos.inicio.ubicacionTitulo}
+            </h2>
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
               <div>
                 <h3>{textos.contacto.direccion}</h3>
@@ -171,21 +169,20 @@ export default function Inicio() {
                 </div>
               </div>
             </div>
-            <div className="mt-6">
+            <div className="acciones-tarjeta">
               <EnlaceTexto href="/contacto">{textos.verContacto}</EnlaceTexto>
             </div>
           </section>
 
-          <section
-            id="agendar"
-            aria-labelledby="agendar-titulo"
-            className="tarjeta flex flex-col items-start px-6 py-9 sm:px-10 sm:py-11"
-          >
-            <h2 id="agendar-titulo">{textos.inicio.cierreTitulo}</h2>
+          <section id="agendar" aria-labelledby="agendar-titulo" className="tarjeta tarjeta-cierre">
+            <h2 id="agendar-titulo" className="titulo-tarjeta">
+              {textos.inicio.cierreTitulo}
+            </h2>
             <p className="mt-4 max-w-[40ch] text-lg text-ink-2">{textos.inicio.cierreTexto}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <BotonWhatsApp />
-              <BotonLlamar className="boton-grande" />
+            {/* Los dos botones con el mismo ancho y alto, apilados a todo el ancho. */}
+            <div className="acciones-tarjeta grid gap-3">
+              <BotonWhatsApp className="w-full" />
+              <BotonLlamar className="boton-grande w-full" />
             </div>
           </section>
         </div>
