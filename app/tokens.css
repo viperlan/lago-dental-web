@@ -1,48 +1,47 @@
 /*
-  Tokens de Lago Dental, sobre la base del tema Dose de Hallmark.
-  Colores de marca medidos del logo; el verde del tema se reemplazó por el bronce.
-  Contrastes medidos (WCAG 2):
-    tinta    #241c13  sobre papel 15.6 · blanco 16.8 · bandeja 14.6 · crema 13.6
-    suave    #5f5446  sobre papel 6.9  · blanco 7.4  · bandeja 6.4  · crema 6.0
-    bronce   #955100  sobre papel 5.6  · blanco 6.1  · bandeja 5.3  · crema 4.9
-    bronce oscuro #72400e sobre papel 7.9 · blanco 8.6 · bandeja 7.5 · crema 6.9
+  Tokens de Lago Dental (segundo pase: superficies claras y limpias).
+  Colores de marca medidos del logo. Contrastes medidos (WCAG 2):
+    tinta    #1f1912  sobre papel 16.9 · blanco 17.4 · tinte 15.8 · chip 15.0
+    suave    #625747  sobre papel 6.8  · blanco 7.1  · tinte 6.4  · chip 6.1
+    bronce   #955100  sobre papel 5.9  · blanco 6.1  · tinte 5.5  · chip 5.2
+    bronce oscuro #72400e sobre papel 8.3 · blanco 8.6 · tinte 7.7 · chip 7.4
     blanco sobre bronce 6.1 · blanco sobre bronce oscuro 8.6
-    borde de control #8a7760 sobre papel 4.0 y sobre blanco 4.3 (contorno, no texto)
-  Oro medio, oro claro y crema dorada nunca llevan texto encima como color de letra.
+  Oro, oro claro y crema dorada: solo decoración plana, nunca color de texto.
 */
 @theme static {
   /* Escala tipográfica: el cuerpo nunca baja de 18 px (CLAUDE.md). */
   --text-xs: 1rem;
   --text-xs--line-height: 1.5;
   --text-sm: 1rem;
-  --text-sm--line-height: 1.55;
+  --text-sm--line-height: 1.5;
   --text-md: 1.125rem;
   --text-base: 1.125rem;
   --text-base--line-height: 1.6;
   --text-lg: 1.25rem;
   --text-lg--line-height: 1.55;
-  --text-xl: 1.5625rem;
+  --text-xl: 1.5rem;
   --text-xl--line-height: 1.3;
-  --text-2xl: 1.953rem;
+  --text-2xl: 1.875rem;
   --text-2xl--line-height: 1.2;
-  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem);
-  --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
-  --text-section: clamp(2rem, 2vw + 1.25rem, 3rem);
-  --text-title: clamp(1.375rem, 0.6vw + 1.15rem, 1.75rem);
-  --text-lead: clamp(1.25rem, 0.35vw + 1.125rem, 1.5rem);
+  /* Titulares con escala fluida. */
+  --text-hero: clamp(2.375rem, 2.6vw + 1.5rem, 3.875rem);
+  --text-display-s: clamp(2.25rem, 2.4vw + 1.4rem, 3.5rem);
+  --text-section: clamp(2rem, 2vw + 1.25rem, 3.25rem);
+  --text-title: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
+  --text-lead: clamp(1.25rem, 0.4vw + 1.125rem, 1.5rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Neutros cálidos */
-  --color-paper: #faf6ee;
+  /* Superficies claras */
+  --color-paper: #fdfbf7;
   --color-surface: #ffffff;
-  --color-tray: #f8efd6;
-  --color-ink: #241c13;
+  --color-tint: #f8f3ea;
+  --color-chip: #f4ede5;
+  --color-slot: #f6f1eb;
+  --color-ink: #1f1912;
   --color-ink-2: #3d3226;
-  --color-muted: #5f5446;
-  --color-rule: #e2d6c0;
-  --color-control-rim: #8a7760;
+  --color-muted: #625747;
+  --color-rule: #e9e0d1;
 
   /* Marca */
   --color-accent: #955100;
@@ -57,14 +56,16 @@
   --font-body: var(--font-instrument), "Instrument Sans", ui-sans-serif, sans-serif;
   --font-outlier: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
 
-  --radius-card: 14px;
-  --radius-input: 10px;
+  --radius-chip: 14px;
+  --radius-card: 24px;
+  --radius-slot: 32px;
   --radius-pill: 999px;
-  --shadow-lift: 0 1px 1px oklch(30% 0.03 60 / 0.1), 8px 18px 28px -14px oklch(36% 0.05 60 / 0.22), 18px 40px 60px -30px oklch(40% 0.06 60 / 0.2);
-  --tracking-display: -0.025em;
 
-  --container-contenido: 75rem;
-  --container-lectura: 40rem;
+  /* Sombras suaves en capas, tono cálido. */
+  --shadow-sm: 0 1px 2px oklch(30% 0.03 60 / 0.06), 0 4px 12px -2px oklch(30% 0.03 60 / 0.06);
+  --shadow-md: 0 1px 2px oklch(30% 0.03 60 / 0.06), 0 8px 24px -6px oklch(30% 0.04 60 / 0.12);
+  --shadow-lg: 0 2px 4px oklch(30% 0.03 60 / 0.06), 0 20px 44px -12px oklch(30% 0.05 60 / 0.2);
+  --tracking-display: -0.025em;
 }
 
 :root {
@@ -78,18 +79,16 @@
   --space-3xl: 96px;
   --dur-micro: 120ms;
   --dur-short: 220ms;
+  --dur-entrada: 460ms;
+  --dur-revelar: 600ms;
   --container: 75rem;
   --gutter: 48px;
-  --gap-columns: 40px;
+  --gap-columns: 32px;
   --section-gap: 112px;
   --glint: #ffffff;
-  /* Luz de ventana: luz de sol cálida (crema dorada), nunca debajo de texto pequeño sin superficie propia. */
-  --light-pane: #fcf0cc;
-  /* Máscara de opacidad de la luz (el negro aquí significa "visible", no es un color de la página). */
-  --mask-light: radial-gradient(ellipse 75% 68% at 45% 42%, #000 62%, transparent 100%);
   --display-weight: 700;
-  /* Grano de fibra del papel: ruido estático, sin color propio, a opacidad mínima. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Cápsula translúcida del encabezado. */
+  --header-glass: color-mix(in oklab, var(--color-surface) 82%, transparent);
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 88px; --gap-columns: 32px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 24px; } }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 88px; --gap-columns: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; } }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { profesionales, serviciosDeProfesional } from "@/lib/profesionales";
 import { textos } from "@/lib/textos";
-import { EncabezadoPagina, FotoProfesional } from "@/components/Piezas";
+import { Dato } from "@/components/Marcador";
+import { EncabezadoPagina, EtiquetasProfesional, RetratoProfesional } from "@/components/Piezas";
 import { ListaHorarios } from "@/components/Ubicacion";
 
 export const metadata: Metadata = {
@@ -15,45 +16,57 @@ export default function PaginaEquipo() {
   return (
     <>
       <EncabezadoPagina titulo={textos.equipo.titulo} intro={textos.equipo.intro} />
-      <ul className="contenedor pt-6 pb-seccion">
-        {profesionales.map((p) => (
-          <li key={p.slug} className="border-t border-rule py-10 last:border-b md:py-14">
-            <article
-              id={p.slug}
-              aria-labelledby={`${p.slug}-nombre`}
-              className="grid scroll-mt-32 gap-x-[var(--gap-columns)] gap-y-6 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
-            >
-              <div className="max-w-56 sm:max-w-none">
-                <FotoProfesional profesional={p} />
-              </div>
-              <div className="max-w-[40rem]">
-                <h2 id={`${p.slug}-nombre`}>{p.nombre}</h2>
-                <p className="mt-3 text-lg">{p.titulo}</p>
-                <p className="text-muted">{p.especialidad}</p>
-                <p className="mt-5">{p.bio}</p>
-                <h3 className="mt-8">{textos.equipo.horario}</h3>
-                <div className="mt-3">
-                  {p.soloConCitaPrevia ? (
-                    <p>{textos.equipo.soloConCitaPrevia}</p>
-                  ) : (
-                    <ListaHorarios horarios={p.horario} />
-                  )}
+      <div className="bg-tint py-seccion">
+        <ul className="contenedor grid gap-6 lg:grid-cols-2">
+          {profesionales.map((p) => (
+            <li key={p.slug} className="revelar">
+              <article
+                id={p.slug}
+                aria-labelledby={`${p.slug}-nombre`}
+                className="tarjeta grid h-full scroll-mt-32 gap-6 p-5 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:p-6"
+              >
+                <div className="max-w-52 sm:max-w-none">
+                  <RetratoProfesional profesional={p} />
                 </div>
-                <h3 className="mt-8">{textos.equipo.serviciosQueOfrece}</h3>
-                <ul className="mt-4 flex flex-wrap gap-3">
-                  {serviciosDeProfesional(p).map((s) => (
-                    <li key={s.slug}>
-                      <Link href={`/servicios/${s.slug}`} className="pastilla">
-                        {s.nombre}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+                <div className="min-w-0 sm:py-2">
+                  <h2 id={`${p.slug}-nombre`} className="text-2xl">
+                    {p.nombre}
+                  </h2>
+                  <p className="mt-1">
+                    <Dato valor={p.titulo} />
+                  </p>
+                  <div className="mt-4">
+                    <EtiquetasProfesional profesional={p} />
+                  </div>
+                  <p className="mt-4">
+                    <Dato valor={p.bio} />
+                  </p>
+
+                  {!p.soloConCitaPrevia && (
+                    <>
+                      <h3 className="mt-6 text-lg">{textos.equipo.horario}</h3>
+                      <div className="mt-2">
+                        <ListaHorarios horarios={p.horario} />
+                      </div>
+                    </>
+                  )}
+
+                  <h3 className="mt-6 text-lg">{textos.equipo.serviciosQueOfrece}</h3>
+                  <ul className="mt-1 flex flex-wrap gap-x-5">
+                    {serviciosDeProfesional(p).map((s) => (
+                      <li key={s.slug}>
+                        <Link href={`/servicios/${s.slug}`} className="enlace font-medium">
+                          {s.nombre}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   );
 }

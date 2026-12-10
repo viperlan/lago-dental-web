@@ -3,6 +3,13 @@
 
 import { clinica } from "@/lib/clinica";
 
+/** "a, b y c": la primera con mayúscula, las demás en minúscula. */
+function listaEnTexto(items: string[]): string {
+  const partes = items.map((t, i) => (i === 0 ? t : t.charAt(0).toLowerCase() + t.slice(1)));
+  if (partes.length <= 1) return partes.join("");
+  return `${partes.slice(0, -1).join(", ")} y ${partes[partes.length - 1]}`;
+}
+
 export const navegacion = [
   { href: "/", etiqueta: "Inicio" },
   { href: "/servicios", etiqueta: "Servicios" },
@@ -15,6 +22,7 @@ export const textos = {
   navegacionPrincipal: "Navegación principal",
   botonAgendar: "Agendar por WhatsApp",
   botonLlamar: "Llamar",
+  botonVerServicios: "Ver servicios",
   comoLlegar: "Cómo llegar",
   comoLlegarPendiente: "Enlace de Google Maps por definir",
   verServicio: "Ver más",
@@ -36,6 +44,8 @@ export const textos = {
 
   // Títulos de secciones
   inicio: {
+    /** Descripción corta de la primera pantalla: solo las especialidades de lib/servicios.ts. */
+    descripcion: (especialidades: string[]) => `${listaEnTexto(especialidades)}.`,
     serviciosTitulo: "Servicios",
     serviciosIntro: "Algunos de los tratamientos que ofrecemos.",
     equipoTitulo: "Nuestro equipo",
@@ -43,6 +53,10 @@ export const textos = {
     cierreTitulo: "¿Desea agendar una cita?",
     cierreTexto:
       "Escríbanos por WhatsApp y le responderemos para coordinar el día y la hora.",
+  },
+  comoAgendar: {
+    titulo: "Cómo agendar",
+    pasos: ["Escríbanos por WhatsApp", "Coordinamos día y hora", "Venga a su consulta"],
   },
   servicios: {
     titulo: "Servicios",
@@ -65,6 +79,7 @@ export const textos = {
     serviciosQueOfrece: "Servicios que ofrece",
     horario: "Horario de atención",
     soloConCitaPrevia: "Atiende solo con cita previa.",
+    conCitaPrevia: "Con cita previa",
   },
   contacto: {
     titulo: "Contacto",

@@ -14,7 +14,7 @@ Sitio web informativo del consultorio odontológico Lago Dental (Ecuador). Muest
 Next.js (la versión que instale `create-next-app@latest`; confírmala en `package.json`), App Router, sin `src/`, alias `@/`, React, TypeScript, Tailwind v4 (tokens en `@theme inline` dentro de `app/globals.css`), `next/font/google`, `next/image`.
 
 - Esta versión de Next.js tiene cambios respecto a lo que conoces. Antes de usar una API nueva, lee la guía correspondiente en `node_modules/next/dist/docs/`.
-- Con Cache Components, evita `new Date()` y `Math.random()` en componentes de servidor.
+- Cache Components está desactivado: es incompatible con la exportación estática (`output: "export"`). No lo actives.
 - Publicación como sitio estático (`output: "export"`, `images.unoptimized: true`) en Cloudflare Pages. No uses API routes, rewrites, redirects, headers en next.config ni nada que necesite servidor. Las rutas dinámicas necesitan `generateStaticParams`.
 - Entorno del autor: Windows + PowerShell, con el proyecto fuera de OneDrive (`node_modules` dentro de una carpeta sincronizada da problemas).
 - Comandos: `npm run dev`, `npm run lint`, `npm run build`.
@@ -42,7 +42,7 @@ Next.js (la versión que instale `create-next-app@latest`; confírmala en `packa
 - Tipografía: elige una pareja con personalidad, no las opciones por defecto de siempre. Texto de cuerpo de al menos 18 px, líneas de menos de 80 caracteres.
 - Accesibilidad: contraste AA, foco visible, objetivos táctiles grandes, respeta `prefers-reduced-motion`, jerarquía de títulos correcta, `lang="es"`.
 - Mobile-first. Prueba a 375 px y a 1280 px.
-- Movimiento solo si ayuda a entender algo; nada de animaciones de entrada en cada sección.
+- Movimiento permitido si es sobrio: entrada escalonada de la primera pantalla (una vez, menos de 700 ms); aparición de secciones al hacer scroll (una vez); elevación de 4 px y flecha que se desplaza en tarjetas y enlaces; botones con respuesta al presionar. Solo `transform` y `opacity`. Sin carruseles automáticos, parallax ni animaciones en bucle. Respeta `prefers-reduced-motion` (todo estático). El contenido debe verse completo si JS falla: oculta solo después de hidratar. Sin librerías de animación: CSS más un componente cliente pequeño con IntersectionObserver.
 - Botón de agendar por WhatsApp (enlace `wa.me` con texto prellenado) siempre visible, y enlace `tel:` en contacto.
 - No cambies el concepto ni los textos sin que te lo pida. Si algo es decisión de diseño, pregunta.
 

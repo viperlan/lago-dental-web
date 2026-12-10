@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BarraWhatsAppMovil } from "@/components/BotonWhatsApp";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
+import { Revelar } from "@/components/Revelar";
 import "./globals.css";
 
 // Títulos.
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <BarraWhatsAppMovil />
         <DatosEstructurados />
+        <Revelar />
       </body>
     </html>
   );

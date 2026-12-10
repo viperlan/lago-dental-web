@@ -1,8 +1,7 @@
-/* Hallmark · shape: Marquee Hero (draw f3610d; photo band, free times and a separate hours section swapped out, see Picks) · genre: modern-minimal · theme: Dose (deal 1/3, seed dental-clinic-ecuador-who-4512·171c2da2·2026-12-09·r0) · redesign: full
- * hero: Index (/), Settled (inner pages) · nav: floating pill · footer: mast · imagery: none, the client's logo only · signature: the gold logo set large on a white label beside the treatments index · dose: white ground, brand bronze for the green, tints cut to cream, window light on / only (90s drift, paused off screen, still under reduced motion), static grain
+/* Hallmark · shape: Stage hero over card grids (second pass, rediseno-moderno, by request) · genre: modern-minimal · theme: Dose base restyled light and clean (by request) · redesign: full
+ * hero: Stage (/), Settled (inner pages) · nav: floating glass pill that compacts on scroll, animated active indicator · footer: mast · imagery: one photo slot in the hero (soft bronze shape with the icon until a photo exists) · signature: the logo's own words as the headline beside the photo slot · dose: light surfaces, pill controls, no grain, no window light
  * axes: light/grotesk-sans/chromatic-bronze · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S3 R5 V4 · weakest: S, every fact is still a placeholder; led with the real logo and the real treatments, nothing invented to fill */
-/* Hallmark · waive 29 · four blurred panes of warm window light behind the home hero only, the Dose surface itself, never behind small text without its own label · the clinic owner asked for the window light to make the first screen feel alive */
+/* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V4 · weakest: S, still no photographs or real contact data; the headline uses the logo's words and the cards carry the real services and professionals */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -19,20 +18,27 @@
   padding-inline: var(--gutter);
 }
 
+@utility py-seccion {
+  padding-block: var(--section-gap);
+}
+
 @utility pb-seccion {
   padding-bottom: var(--section-gap);
 }
 
 @layer components {
-  /* Botón moldeado: bronce plano con borde inferior, se hunde al presionar. */
+  /* ---------- Botones en píldora ---------- */
   .boton {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
     min-height: 52px;
-    padding-inline: var(--space-lg);
-    border-radius: var(--radius-input);
+    padding-inline: 28px;
+    border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-weight: 600;
     font-size: var(--text-md);
@@ -41,71 +47,133 @@
     text-decoration: none;
     background: var(--color-accent);
     color: var(--color-accent-ink);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--glint) 22%, transparent),
-      0 0 0 1px var(--color-accent-deep),
-      0 3px 0 var(--color-accent-deep);
-    transition:
-      transform var(--dur-micro) var(--ease-out),
-      background-color var(--dur-micro) var(--ease-out),
-      box-shadow var(--dur-micro) var(--ease-out);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur-micro) var(--ease-out);
   }
-  /* Al pasar el mouse el botón se eleva sobre su borde; al presionar se hunde. */
-  .boton:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--glint) 22%, transparent),
-      0 0 0 1px var(--color-accent-deep),
-      0 5px 0 var(--color-accent-deep);
+  /* Capa más oscura que aparece al pasar el mouse (solo opacidad). */
+  .boton::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent-deep);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  .boton:hover::before {
+    opacity: 1;
   }
   .boton:active {
-    transform: translateY(3px);
-    box-shadow: 0 0 0 1px var(--color-accent-deep);
-    transition-duration: 60ms;
+    transform: scale(0.97);
   }
   .boton:focus-visible {
     outline: 3px solid var(--color-focus);
-    outline-offset: 4px;
-    transition: none;
+    outline-offset: 3px;
   }
   .boton-grande {
     min-height: 56px;
-    padding-inline: var(--space-xl);
+    padding-inline: 32px;
     font-size: var(--text-lg);
   }
-
-  /* Botón claro, para la segunda acción (llamar). */
-  .boton-claro {
+  .boton-secundario {
     background: var(--color-surface);
-    color: var(--color-ink);
-    box-shadow:
-      0 0 0 1px var(--color-control-rim),
-      0 3px 0 var(--color-control-rim);
+    color: var(--color-accent-deep);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent), var(--shadow-sm);
   }
-  .boton-claro:hover {
-    box-shadow:
-      0 0 0 1px var(--color-control-rim),
-      0 5px 0 var(--color-control-rim);
-  }
-  .boton-claro:active {
-    box-shadow: 0 0 0 1px var(--color-control-rim);
+  .boton-secundario::before {
+    background: var(--color-chip);
   }
 
-  /* Bandeja: superficie crema con brillo arriba y sombra interior al pie. */
-  .bandeja {
-    border-radius: var(--radius-card);
-    background: var(--color-tray);
-    box-shadow:
-      inset 0 1.5px 0 var(--glint),
-      inset 0 -24px 36px -28px color-mix(in oklab, var(--color-gold) 40%, transparent),
-      0 0 0 1px var(--color-rule);
-  }
-
-  /* Etiqueta: papel blanco elevado. El logo (fondo blanco opaco) va siempre sobre ella. */
-  .etiqueta {
+  /* ---------- Tarjetas ---------- */
+  .tarjeta {
     border-radius: var(--radius-card);
     background: var(--color-surface);
-    box-shadow: var(--shadow-lift), 0 0 0 1px var(--color-rule);
+    box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-sm);
+  }
+
+  /* Tarjeta que es un enlace: se eleva 4 px y su sombra crece (capa ::after, solo opacidad). */
+  .tarjeta-enlace {
+    position: relative;
+    isolation: isolate;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .tarjeta-enlace::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  .tarjeta-enlace:hover {
+    transform: translateY(-4px);
+  }
+  .tarjeta-enlace:hover::after {
+    opacity: 1;
+  }
+  .tarjeta-enlace:active {
+    transform: translateY(-1px);
+  }
+  /* El enlace del título cubre toda la tarjeta. */
+  .enlace-tarjeta {
+    text-decoration: none;
+  }
+  .enlace-tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .enlace-tarjeta:focus-visible {
+    outline: none;
+  }
+  .tarjeta-enlace:has(.enlace-tarjeta:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .tarjeta-enlace:hover .enlace-tarjeta {
+    color: var(--color-accent-deep);
+  }
+  /* Flecha de la esquina: se desplaza al pasar el mouse. */
+  .flecha {
+    color: var(--color-accent);
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .tarjeta-enlace:hover .flecha {
+    transform: translateX(4px);
+  }
+
+  /* Chip bronce suave con un ícono de línea. */
+  .chip-icono {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-chip);
+    background: var(--color-chip);
+    color: var(--color-accent);
+  }
+
+  /* Etiqueta en píldora (especialidad, "Con cita previa"). */
+  .etiqueta-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: calc(var(--space-xs) / 2) var(--space-sm);
+    border-radius: var(--radius-pill);
+    background: var(--color-chip);
+    color: var(--color-accent-deep);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .etiqueta-tag-borde {
+    background: var(--color-surface);
+    color: var(--color-ink-2);
+    box-shadow: inset 0 0 0 1px var(--color-rule);
   }
 
   /* Enlace de texto en bronce con objetivo táctil de 48 px. */
@@ -116,204 +184,180 @@
     font-weight: 600;
     color: var(--color-accent);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-    transition:
-      color var(--dur-short) var(--ease-out),
-      text-decoration-thickness var(--dur-short) var(--ease-out),
-      text-underline-offset var(--dur-short) var(--ease-out);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
   }
-  /* El subrayado engrosa y se acerca al texto. */
   .enlace:hover {
     color: var(--color-accent-deep);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.18em;
   }
   .enlace:active {
     color: var(--color-ink);
   }
 
-  /* Enlace que es título (servicio, profesional). */
-  .enlace-titulo {
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--color-gold);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.18em;
-    transition: color var(--dur-micro) var(--ease-out);
-  }
-  .enlace-titulo:hover {
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
-  }
-  .enlace-titulo:active {
-    color: var(--color-accent-deep);
-  }
-
-  /* Pastilla: servicio enlazado o especialidad. */
-  .pastilla {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: var(--space-md);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-ink);
-    font-size: var(--text-md);
-    font-weight: 500;
-    text-decoration: none;
-    box-shadow: 0 0 0 1px var(--color-control-rim);
-  }
-  /* La pastilla enlazada es una tecla: se eleva al pasar el mouse y se hunde al presionar. */
-  a.pastilla {
-    box-shadow:
-      0 0 0 1px var(--color-control-rim),
-      0 2px 0 var(--color-control-rim);
-    transition:
-      transform var(--dur-micro) var(--ease-out),
-      box-shadow var(--dur-micro) var(--ease-out);
-  }
-  a.pastilla:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 0 0 1px var(--color-control-rim),
-      0 4px 0 var(--color-control-rim);
-  }
-  a.pastilla:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 1px var(--color-control-rim);
-    transition-duration: 60ms;
-  }
-  .pastilla-fija {
-    min-height: 0;
-    padding-block: var(--space-xs);
-    background: var(--color-cream);
-    box-shadow: none;
-    color: var(--color-accent-deep);
-  }
-
-  /* Horarios y teléfono: DM Mono, como en una etiqueta de farmacia. */
+  /* Horarios y teléfonos reales: DM Mono. */
   .dato {
     font-family: var(--font-outlier);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
   }
 
-  /* Enlaces de la navegación: la línea crece desde la izquierda al pasar el mouse. */
-  .nav-enlace > span {
-    position: relative;
-  }
-  .nav-enlace > span::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: -6px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--color-gold);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform var(--dur-short) var(--ease-out);
-  }
-  .nav-enlace:hover > span::after {
-    transform: scaleX(1);
-  }
-  .nav-enlace[aria-current="page"] > span::after {
-    background: var(--color-accent);
-    transform: scaleX(1);
+  /* Marcador "por definir": pequeño y atenuado, en la fuente de texto. */
+  .por-definir {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-muted);
   }
 
-  /*
-    Fila de servicio: toda la fila es el enlace (el ::after del título la cubre).
-    Al pasar el mouse la fila se ilumina como papel blanco; el foco se dibuja en la fila.
-  */
-  .fila-servicio {
+  /* Retrato o iniciales del profesional (4:5). */
+  .retrato {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    border-radius: 20px;
+    background: var(--color-slot);
+    color: var(--color-accent-deep);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* ---------- Primera pantalla: espacio para la foto ---------- */
+  .marco-foto {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-slot);
+    background: var(--color-slot);
+  }
+  .marco-foto-forma {
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--color-accent) 8%, transparent);
+  }
+  .marco-foto-anillo {
+    position: absolute;
+    width: 92%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-gold) 45%, transparent);
+  }
+
+  /* ---------- Encabezado: cápsula translúcida ---------- */
+  .capsula {
     position: relative;
     isolation: isolate;
+    border-radius: 28px;
+    transform-origin: top center;
+    transition: transform var(--dur-short) var(--ease-out);
   }
-  /* El fondo sobresale 12 px a cada lado para que el texto siga alineado con las líneas. */
-  .fila-servicio::before {
-    content: "";
-    position: absolute;
-    inset: 6px -12px;
-    z-index: -1;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-lift);
-    opacity: 0;
-    transition: opacity var(--dur-short) var(--ease-out);
-  }
-  .fila-servicio:hover::before {
-    opacity: 1;
-  }
-  .fila-servicio:has(a:active)::before {
-    background: var(--color-tray);
-  }
-  .fila-servicio .enlace-titulo::after {
+  .capsula::before,
+  .capsula::after {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: -1;
+    border-radius: inherit;
   }
-  .fila-servicio .enlace-titulo:focus-visible {
-    outline: none;
+  .capsula::before {
+    background: var(--header-glass);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-sm);
   }
-  .fila-servicio:has(a:focus-visible) {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 2px;
+  .capsula::after {
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  /* Al hacer scroll la cápsula se compacta (escala) y su sombra se marca. */
+  [data-compacto] .capsula {
+    transform: translateY(-6px) scale(0.975);
+  }
+  [data-compacto] .capsula::after {
+    opacity: 1;
+  }
+  @media (min-width: 64rem) {
+    .capsula {
+      border-radius: var(--radius-pill);
+    }
   }
 
-  /* Enlaces del índice del inicio: el nombre se desplaza un poco hacia la derecha. */
-  .indice-enlace > span {
-    display: inline-block;
-    transition:
-      transform var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out);
+  /* Indicador del enlace activo: una barra que se desliza entre enlaces. */
+  .nav-lista {
+    position: relative;
   }
-  .indice-enlace:hover > span {
-    transform: translateX(6px);
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
-  }
-  .indice-enlace:active > span {
-    transform: translateX(3px);
-  }
-
-  /*
-    Luz de ventana (firma del tema Dose): cuatro paneles de luz cálida, difusos,
-    que derivan despacio sobre el papel detrás de la primera pantalla.
-    Decorativa: aria-hidden, sin texto encima de menor contraste (la luz aclara el fondo).
-    Se pausa fuera de pantalla (LuzVentana.tsx) y queda quieta con "reducir movimiento".
-  */
-  .luz-ventana {
+  .nav-indicador {
     position: absolute;
-    inset: -12% -8% -4% -8%;
-    z-index: 0;
+    left: 0;
+    bottom: 6px;
+    width: 100px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+    transform-origin: left center;
+    opacity: 0;
     pointer-events: none;
-    transform: rotate(-6deg) skewX(-12deg);
-    /* Máscara de transparencia (no es color): la luz se desvanece antes del borde de la sección. */
-    mask-image: var(--mask-light);
+    transition:
+      transform 320ms var(--ease-out),
+      opacity var(--dur-short) var(--ease-out);
   }
-  .luz-ventana > span {
-    position: absolute;
-    width: 24%;
-    height: 44%;
-    border-radius: 6px;
-    background: var(--light-pane);
-    filter: blur(26px);
-    animation: deriva-luz 90s var(--ease-in-out) infinite alternate;
+  .nav-indicador[data-listo] {
+    opacity: 1;
   }
-  .luz-ventana > span:nth-child(1) { left: 18%; top: 4%; }
-  .luz-ventana > span:nth-child(2) { left: 44%; top: 4%; }
-  .luz-ventana > span:nth-child(3) { left: 18%; top: 52%; }
-  .luz-ventana > span:nth-child(4) { left: 44%; top: 52%; }
-  .luz-ventana[data-pausada] > span {
-    animation-play-state: paused;
+
+  /* Barra inferior de WhatsApp en móvil y tableta: también translúcida. */
+  .barra-movil {
+    background: var(--header-glass);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: 0 -1px 0 var(--color-rule);
   }
-  @keyframes deriva-luz {
-    from { transform: translate3d(-6%, -2%, 0); opacity: 0.75; }
-    to { transform: translate3d(34%, 8%, 0); opacity: 1; }
+
+  /* ---------- Movimiento ---------- */
+  /* Entrada escalonada de la primera pantalla: una vez, CSS puro (se ve aunque falle JS). */
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
+  .entrar {
+    animation: entrar var(--dur-entrada) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  /* Aparición de secciones al hacer scroll: solo se ocultan después de hidratar (Revelar.tsx). */
+  .revelar {
+    transition:
+      opacity var(--dur-revelar) var(--ease-out),
+      transform var(--dur-revelar) var(--ease-out);
+  }
+  html.js-revelar .revelar:not([data-visible]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .luz-ventana > span { animation: none; }
+    .entrar {
+      animation: none;
+    }
+    html.js-revelar .revelar {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .tarjeta-enlace:hover,
+    .tarjeta-enlace:hover .flecha,
+    [data-compacto] .capsula {
+      transform: none;
+    }
   }
 }

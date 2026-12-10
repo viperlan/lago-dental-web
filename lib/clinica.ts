@@ -26,6 +26,9 @@ export type Clinica = {
   logo: Logo | null;
   /** Solo el símbolo (sin texto), para el encabezado junto al nombre. */
   icono: Logo | null;
+  /** Titular de la primera pantalla (texto del logo más la ciudad). */
+  titularInicio: string;
+  /** Mientras sea marcador ("por definir") no se muestra. */
   eslogan: string;
   descripcion: string;
   direccion: string;
@@ -56,9 +59,11 @@ export type Clinica = {
 
 export const clinica: Clinica = {
   nombre: "Lago Dental",
-  // Logo entregado por el consultorio. Fondo blanco opaco: usar solo sobre superficies blancas.
+  // Logo entregado por el consultorio, con fondo blanco: sobre blanco se usa tal cual;
+  // sobre superficies crema, con mix-blend-mode: multiply.
   logo: { src: "/logo/logo.png", ancho: 1200, alto: 413 },
   icono: { src: "/logo/icono.png", ancho: 512, alto: 512 },
+  titularInicio: "Consultorio odontológico y rehabilitación oral en Lago Agrio",
   eslogan: "Eslogan por definir",
   descripcion: "Descripción breve del consultorio por definir.",
   direccion: "Dirección por definir",

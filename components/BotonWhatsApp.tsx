@@ -9,7 +9,7 @@ type Props = {
   className?: string;
 };
 
-/** Enlace wa.me con texto prellenado, con aspecto de botón. */
+/** Enlace wa.me con texto prellenado, con aspecto de botón en píldora. */
 export function BotonWhatsApp({
   mensaje = textos.mensajeWhatsApp,
   etiqueta = textos.botonAgendar,
@@ -26,10 +26,10 @@ export function BotonWhatsApp({
   );
 }
 
-/** Barra fija inferior en móvil y tableta (menos de 1024 px); el layout reserva su alto para no tapar contenido. */
+/** Barra fija inferior en móvil y tableta (menos de 1024 px); el layout reserva su alto. */
 export function BarraWhatsAppMovil() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+    <div className="barra-movil fixed inset-x-0 bottom-0 z-40 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
       <BotonWhatsApp variante="compacto" className="w-full" />
     </div>
   );
