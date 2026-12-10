@@ -48,3 +48,5 @@ next-env.d.ts
 # Capturas locales y estado de la skill design-taste-frontend
 capturas/
 .taste-skill/
+# Skill design-taste-frontend (40 MB, no se sube)
+.claude/skills/design-taste-frontend/
