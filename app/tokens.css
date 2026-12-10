@@ -66,6 +66,17 @@
   --color-band-hover: #fff8e6;
   --color-band-muted: #d8c6a6;
 
+  /* Primera pantalla oscura (inicio y 404): degradado espresso, resplandor, halo y anillos.
+     crema #f6e7b3 sobre #241709 14.2 · sobre #3a2510 11.7 · sobre el punto más claro del
+     resplandor 7.9 · #241709 sobre crema 14.2 · borde dorado #d79f29 sobre #3a2510 6.1 */
+  --color-espresso: #241709;
+  --color-espresso-2: #3a2510;
+  --color-resplandor: rgb(196 128 32 / 0.26);
+  --color-halo: rgb(230 170 60 / 0.3);
+  --color-anillo: rgb(215 159 41 / 0.42);
+  --color-anillo-2: rgb(215 159 41 / 0.24);
+  --color-brillo: rgb(255 244 210 / 0.85);
+
   --font-display: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
   --font-body: var(--font-atkinson), "Atkinson Hyperlegible Next", ui-sans-serif, sans-serif;
   --font-outlier: var(--font-atkinson), "Atkinson Hyperlegible Next", ui-sans-serif, sans-serif;

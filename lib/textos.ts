@@ -30,12 +30,6 @@ export const textos = {
   verEquipo: "Conocer al equipo",
   verContacto: "Ver ubicación y contacto",
   fotoPendiente: "Foto por definir",
-  /** Etiqueta visible sobre las fotos de relleno de public/muestra/. */
-  fotoMuestra: "Foto de muestra",
-  /** Crédito de la foto de muestra; el enlace va en `creditoMuestraFuente`. */
-  creditoMuestra: (titulo: string, autor: string, licencia: string) =>
-    `Foto de muestra: «${titulo}», ${autor}, ${licencia}, vía`,
-  creditoMuestraFuente: "Wikimedia Commons",
   explicacionPendiente:
     "La explicación de este servicio se publicará cuando el consultorio la entregue.",
   datosProvisionales:
@@ -52,6 +46,8 @@ export const textos = {
   inicio: {
     /** Descripción corta de la primera pantalla: solo las especialidades de lib/servicios.ts. */
     descripcion: (especialidades: string[]) => `${listaEnTexto(especialidades)}.`,
+    /** Etiqueta pequeña bajo el ícono de la primera pantalla (texto entregado por el consultorio). */
+    etiquetaHero: "Con cita previa · Lago Agrio, Sucumbíos",
     serviciosTitulo: "Servicios",
     serviciosIntro: "Algunos de los tratamientos que ofrecemos.",
     equipoTitulo: "Nuestro equipo",
@@ -102,8 +98,7 @@ export const textos = {
     enlaces: "Enlaces",
   },
   noEncontrada: {
-    titulo: "Página no encontrada",
-    texto: "La página que busca no existe o cambió de dirección.",
+    titulo: "Esta página no existe",
     volver: "Volver al inicio",
   },
 

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { clinica } from "@/lib/clinica";
-import { fotosMuestra } from "@/lib/muestras";
 import { profesionales } from "@/lib/profesionales";
 import { serviciosDestacados, serviciosPorEspecialidad } from "@/lib/servicios";
 import { textos } from "@/lib/textos";
@@ -11,13 +10,11 @@ import { Dato, esMarcador } from "@/components/Marcador";
 import { IconoFlecha } from "@/components/Iconos";
 import {
   BotonLlamar,
+  Emblema,
   EnlaceTexto,
   EtiquetasProfesional,
   FilaServicio,
-  LogoCompleto,
-  MarcoFotoMuestra,
   MotivoDiente,
-  paso,
   RetratoProfesional,
 } from "@/components/Piezas";
 import { Direccion, EnlaceComoLlegar, ListaHorarios } from "@/components/Ubicacion";
@@ -34,38 +31,28 @@ export default function Inicio() {
 
   return (
     <>
-      {/* 1 · Primera pantalla: titular a gran escala a la izquierda, la foto de muestra a la derecha. */}
-      <div className="contenedor grid items-start gap-x-[var(--gap-columns)] gap-y-10 pt-10 pb-seccion md:pt-16 lg:grid-cols-12 lg:pt-14">
-        <div className="lg:col-span-7 lg:pt-6">
-          <h1 className="entrar max-w-[15ch] text-hero" style={paso(0)}>
-            {clinica.titularInicio}
-          </h1>
-          {!esMarcador(clinica.eslogan) && (
-            <p className="entrar mt-6 font-display text-2xl" style={paso(1)}>
-              {clinica.eslogan}
-            </p>
-          )}
-          <p className="entrar mt-7 max-w-[40ch] text-lead text-ink-2" style={paso(2)}>
-            {textos.inicio.descripcion(especialidades)}
-          </p>
-          <div className="entrar mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={paso(3)}>
-            <BotonWhatsApp />
-            <Link href="/servicios" className="boton boton-secundario boton-grande">
-              {textos.botonVerServicios}
-            </Link>
+      {/* 1 · Primera pantalla oscura: titular grande en crema a la izquierda; el ícono con halo y
+          anillos a la derecha. Desde 768 px sube bajo el encabezado, que se ve transparente encima.
+          Única animación: el ícono entra con fundido y un brillo recorre el dorado una vez. */}
+      <div data-hero-oscuro className="hero-oscuro md:-mt-[var(--header-alto)]">
+        <div className="contenedor grid items-center gap-x-[var(--gap-columns)] gap-y-12 pt-10 pb-20 md:pt-[calc(var(--header-alto)+4rem)] md:pb-24 lg:min-h-svh lg:grid-cols-12 lg:pt-[calc(var(--header-alto)+3rem)] lg:pb-16">
+          <div className="lg:col-span-7">
+            <h1 className="max-w-[15ch] text-hero">{clinica.titularInicio}</h1>
+            {!esMarcador(clinica.eslogan) && (
+              <p className="mt-6 font-display text-2xl text-band-ink">{clinica.eslogan}</p>
+            )}
+            <p className="mt-7 max-w-[40ch] text-lead">{textos.inicio.descripcion(especialidades)}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <BotonWhatsApp tono="claro" />
+              <Link href="/servicios" className="boton boton-contorno-dorado boton-grande">
+                {textos.botonVerServicios}
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <div className="entrar relative lg:col-span-5" style={paso(4)}>
-          <MarcoFotoMuestra
-            foto={fotosMuestra.lampara}
-            revela
-            prioridad
-            className="aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/6] lg:max-h-[calc(100svh-var(--header-alto)-6rem)] lg:w-full"
-          />
-          {/* El logo completo va sobre blanco, en una placa sobre la esquina de la foto. */}
-          <div className="absolute bottom-4 left-4 z-[2] w-[min(48%,17rem)] rounded-[var(--radius-card)] bg-surface px-3 py-2.5 sm:px-5 sm:py-4 sm:bottom-6 sm:left-6">
-            <LogoCompleto />
+          <div className="flex flex-col items-center lg:col-span-5">
+            <Emblema entra className="max-w-[18rem] sm:max-w-[22rem] lg:max-w-[30rem]" />
+            <p className="etiqueta-hero mt-6 text-center">{textos.inicio.etiquetaHero}</p>
           </div>
         </div>
       </div>

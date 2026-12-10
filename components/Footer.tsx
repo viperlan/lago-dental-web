@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { clinica } from "@/lib/clinica";
-import { fotosMuestra } from "@/lib/muestras";
 import { navegacion, textos } from "@/lib/textos";
 import { LogoCompleto } from "@/components/Piezas";
 import { Direccion, EnlaceComoLlegar, ListaHorarios, Telefono } from "@/components/Ubicacion";
 
-/** Pie de página sobre blanco: el logo completo tal cual, los datos en columnas y los créditos. */
+/** Pie de página sobre blanco: el logo completo tal cual y los datos en columnas. */
 export function Footer() {
   return (
     <footer className="bg-surface">
@@ -54,15 +53,6 @@ export function Footer() {
         <div className="mt-14 space-y-2 border-t border-rule pt-6 text-sm text-muted">
           <p>{textos.avisoInformativo}</p>
           {!clinica.datosConfirmados && <p>{textos.datosProvisionales}</p>}
-          {Object.values(fotosMuestra).map(({ credito }) => (
-            <p key={credito.url}>
-              {textos.creditoMuestra(credito.titulo, credito.autor, credito.licencia)}{" "}
-              <a href={credito.url} className="underline underline-offset-[0.2em] hover:text-ink">
-                {textos.creditoMuestraFuente}
-              </a>
-              .
-            </p>
-          ))}
         </div>
       </div>
     </footer>

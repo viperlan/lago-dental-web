@@ -1,9 +1,11 @@
 # Pendientes antes de publicar
 
 ## Fotos
-- [ ] **Reemplazar fotos de muestra por reales.** Hoy el inicio usa una foto de muestra de la
-  biblioteca de la skill design-taste-frontend (`public/muestra/photo-d88-*.jpg`, datos y crédito en
-  `lib/muestras.ts`). Lleva la etiqueta visible "Foto de muestra" y su crédito en el pie.
-  Para quitarla: borrar `public/muestra/`, cambiar `fotosMuestra` en `lib/muestras.ts` y usar la foto
-  real en `app/page.tsx` (sin etiqueta de muestra). La foto real debe tener autorización, nada de
-  pacientes ni "antes y después", y medir máximo 1920 px de ancho y menos de 500 KB (`public/fotos/`).
+- [ ] **Fotos reales del consultorio.** La primera pantalla ya no lleva foto: usa el ícono del
+  diente sobre fondo oscuro. Las fotos reales irán en dos lugares, cuando el consultorio las entregue:
+  - **Equipo:** el retrato de cada profesional (hoy se muestran sus iniciales), solo con su
+    autorización. Campo `foto` en `lib/profesionales.ts`.
+  - **"Conozca el consultorio":** una sección nueva del inicio con fotos del local, que se hará
+    cuando lleguen.
+- Reglas para las fotos: nada de pacientes ni "antes y después" sin consentimiento escrito, nada de
+  stock con marcas; máximo 1920 px de ancho y menos de 500 KB cada una (`public/fotos/`).

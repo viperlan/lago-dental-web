@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { clinica, enlaceTelefono } from "@/lib/clinica";
-import type { FotoMuestra } from "@/lib/muestras";
 import type { Servicio } from "@/lib/servicios";
 import { profesionalesDeServicio, type Profesional } from "@/lib/profesionales";
 import { textos } from "@/lib/textos";
@@ -244,48 +243,23 @@ export function BotonLlamar({ className = "", tono = "bronce" }: { className?: s
 }
 
 /**
- * Foto de muestra (relleno temporal de public/muestra/) con su etiqueta visible.
- * `revela`: momento de la primera pantalla (de gris a color, una vez, solo opacity y transform).
+ * El ícono transparente grande sobre fondo oscuro, con halo suave y dos anillos finos
+ * concéntricos (estáticos). `entra`: fundido al cargar y un brillo que recorre el dorado
+ * una sola vez (globals.css); con prefers-reduced-motion queda quieto.
  */
-export function MarcoFotoMuestra({
-  foto,
-  className = "",
-  sizes = "(max-width: 1023px) 100vw, 50vw",
-  revela = false,
-  prioridad = false,
-}: {
-  foto: FotoMuestra;
-  className?: string;
-  sizes?: string;
-  revela?: boolean;
-  prioridad?: boolean;
-}) {
+export function Emblema({ entra = false, className = "" }: { entra?: boolean; className?: string }) {
+  const icono = clinica.iconoTransparente;
+  if (!icono) return null;
   return (
-    <figure className={`foto-muestra ${revela ? "foto-revela" : ""} ${className}`}>
-      <Image
-        src={foto.src}
-        alt={foto.alt}
-        width={foto.ancho}
-        height={foto.alto}
-        sizes={sizes}
-        priority={prioridad}
-        data-source="library-057"
-        data-subject="detail"
-      />
-      {revela && (
-        <Image
-          src={foto.src}
-          alt=""
-          aria-hidden="true"
-          width={foto.ancho}
-          height={foto.alto}
-          sizes={sizes}
-          className="foto-gris"
-          priority={prioridad}
-        />
-      )}
-      <span className="foto-muestra-etiqueta">{textos.fotoMuestra}</span>
-    </figure>
+    <div className={`emblema ${entra ? "emblema-entra" : ""} ${className}`} aria-hidden="true">
+      <span className="emblema-anillo" />
+      <span className="emblema-anillo emblema-anillo-interior" />
+      <span className="emblema-halo" />
+      <span className="emblema-icono">
+        <Image src={icono.src} alt="" width={icono.ancho} height={icono.alto} priority />
+        <span className="emblema-brillo" />
+      </span>
+    </div>
   );
 }
 

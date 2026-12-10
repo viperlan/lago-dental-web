@@ -4,8 +4,9 @@
  * deal: hero split (foto a la derecha) · nav-mega -> re-dealt a barra simple (4 enlaces, sin panel) · footer-columns · close-type · rhythm dark-band (pedido por el cliente; surface-pairs dealt) · buttons arrow · mark: el logo del cliente
  * palette: brand (colores del logo: bronce #955100, crema #f6e7b3, banda #2e1c0b); la paleta repartida (cool-white-slate, verde azulado) choca con el logo y con CLAUDE.md
  * type: Fraunces (títulos, SOFT 50) + Atkinson Hyperlegible Next (texto), elegida por el cliente entre 2 opciones
- * moments: picture-develops (la foto de muestra se revela de gris a color, solo opacity/transform, < 700 ms) · pasos que se dibujan en la banda oscura (una vez) · pinned-chapters descartado: CLAUDE.md no permite scroll fijado
- * photos: 1 de muestra (biblioteca, d88), con etiqueta visible "Foto de muestra" por pedido del cliente y CLAUDE.md */
+ * hero (rama hero-oscuro, pedido del cliente): primera pantalla espresso con el ícono transparente, halo y dos anillos estáticos; encabezado transparente encima
+ * moments: el ícono entra con fundido y un brillo recorre el dorado una vez (sin bucle) · pasos que se dibujan en la banda oscura (una vez) · pinned-chapters descartado: CLAUDE.md no permite scroll fijado
+ * photos: ninguna por ahora; las reales irán en el equipo y en "Conozca el consultorio" (PENDIENTES.md) */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -315,29 +316,108 @@
     color: var(--color-gold-light);
   }
 
-  /* ---------- Foto de muestra con su etiqueta visible ---------- */
-  .foto-muestra {
+  /* ---------- Primera pantalla oscura (inicio y 404) ---------- */
+  .hero-oscuro {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    border-radius: var(--radius-slot);
-    background: var(--color-slot);
+    background: linear-gradient(165deg, var(--color-espresso) 0%, var(--color-espresso-2) 100%);
+    color: var(--color-band-ink-2);
   }
-  .foto-muestra img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .foto-muestra-etiqueta {
+  /* Resplandor cálido detrás del ícono (a la derecha en escritorio, abajo en móvil). */
+  .hero-oscuro::before {
+    content: "";
     position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 2;
-    padding: var(--space-xs) var(--space-sm);
+    z-index: -1;
+    inset: auto -20% -30% -20%;
+    height: 80%;
+    background: radial-gradient(closest-side, var(--color-resplandor), transparent);
+    pointer-events: none;
+  }
+  @media (min-width: 64rem) {
+    .hero-oscuro::before {
+      inset: 0 -12% 0 42%;
+      height: auto;
+    }
+  }
+  .hero-oscuro :where(h1, h2) {
+    color: var(--color-band-ink);
+  }
+  .hero-oscuro :focus-visible,
+  .hero-oscuro .boton:focus-visible {
+    outline-color: var(--color-band-ink);
+  }
+  /* Secundario sobre lo oscuro: borde dorado y texto crema. */
+  .boton-contorno-dorado {
+    background: transparent;
+    color: var(--color-band-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-gold-light);
+  }
+  .boton-contorno-dorado::before {
+    background: var(--color-band-2);
+  }
+
+  /* El ícono grande: halo suave y dos anillos finos concéntricos, estáticos. */
+  .emblema {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: 100%;
+  }
+  .emblema-anillo {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--color-anillo);
+    pointer-events: none;
+  }
+  .emblema-anillo-interior {
+    inset: 12%;
+    box-shadow: inset 0 0 0 1px var(--color-anillo-2);
+  }
+  .emblema-halo {
+    position: absolute;
+    inset: 18%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-halo), transparent);
+    pointer-events: none;
+  }
+  .emblema-icono {
+    position: relative;
+    width: 56%;
+  }
+  .emblema-icono img {
+    width: 100%;
+    height: auto;
+  }
+  /* El brillo: una franja clara que recorre solo el dorado (máscara con la forma del ícono). */
+  .emblema-brillo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    -webkit-mask: url("/logo/icono-transparente.png") center / contain no-repeat;
+    mask: url("/logo/icono-transparente.png") center / contain no-repeat;
+  }
+  .emblema-brillo::before {
+    content: "";
+    position: absolute;
+    inset: -10% -60%;
+    background: linear-gradient(105deg, transparent 42%, var(--color-brillo) 50%, transparent 58%);
+    opacity: 0;
+    transform: translateX(-70%);
+  }
+  /* Etiqueta pequeña bajo el ícono. */
+  .etiqueta-hero {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-md);
     border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-anillo);
+    color: var(--color-band-ink);
     font-size: var(--text-sm);
-    font-weight: 600;
     line-height: 1.5;
   }
 
@@ -401,33 +481,37 @@
     animation-delay: calc(var(--i, 0) * 50ms);
   }
 
-  /* Momento 1: la foto se revela de gris a color (una copia gris se desvanece). */
-  @keyframes revelar-foto {
+  /* Momento 1 (la única animación de la primera pantalla): el ícono entra con fundido y,
+     al terminar, un brillo lento recorre el dorado una vez. Sin bucle. CSS puro. */
+  @keyframes fundido {
     from {
-      transform: scale(1.06);
-    }
-    to {
-      transform: none;
-    }
-  }
-  @keyframes desvanecer {
-    from {
-      opacity: 1;
-    }
-    to {
       opacity: 0;
     }
+    to {
+      opacity: 1;
+    }
   }
-  .foto-revela img {
-    animation: revelar-foto 680ms var(--ease-out) both;
+  @keyframes brillo {
+    0% {
+      opacity: 0;
+      transform: translateX(-70%);
+    }
+    15% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(70%);
+    }
   }
-  .foto-revela .foto-gris {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    filter: grayscale(1) contrast(0.92) brightness(1.04);
-    animation: desvanecer 600ms var(--ease-out) 80ms both;
-    pointer-events: none;
+  .emblema-entra .emblema-icono {
+    animation: fundido 650ms var(--ease-out) both;
+  }
+  .emblema-entra .emblema-brillo::before {
+    animation: brillo 2200ms cubic-bezier(0.45, 0, 0.25, 1) 500ms 1 both;
   }
 
   /* Momento 2: en la banda oscura la línea de los pasos se dibuja y los pasos suben, una vez.
@@ -452,10 +536,10 @@
 
   @media (prefers-reduced-motion: reduce) {
     .entrar,
-    .foto-revela img {
+    .emblema-entra .emblema-icono {
       animation: none;
     }
-    .foto-revela .foto-gris {
+    .emblema-brillo {
       display: none;
     }
     html.js-revelar .revelar .pasos-linea,
@@ -470,4 +554,35 @@
       transform: none;
     }
   }
+}
+
+/* Encabezado sobre una primera pantalla oscura ([data-hero-oscuro]): transparente y en crema
+   mientras no se haya hecho scroll; al hacer scroll (data-desplazado) vuelve a la barra clara.
+   CSS puro con :has(), sin parpadeo al cargar. Fuera de las capas para ganarle a las utilidades
+   de color del enlace. En móvil el encabezado no es fijo y toma el color de arriba del degradado. */
+body:has([data-hero-oscuro]) .barra-encabezado:not([data-desplazado]) {
+  background: var(--color-espresso);
+  box-shadow: none;
+  color: var(--color-band-ink);
+}
+@media (min-width: 48rem) {
+  body:has([data-hero-oscuro]) .barra-encabezado:not([data-desplazado]) {
+    background: transparent;
+  }
+}
+body:has([data-hero-oscuro]) .barra-encabezado:not([data-desplazado]) :is(.marca-nombre, nav a) {
+  color: var(--color-band-ink);
+}
+body:has([data-hero-oscuro]) .barra-encabezado:not([data-desplazado]) .nav-indicador {
+  background: var(--color-gold-light);
+}
+body:has([data-hero-oscuro]) .barra-encabezado:not([data-desplazado]) .boton {
+  background: var(--color-band-ink);
+  color: var(--color-espresso);
+}
+body:has([data-hero-oscuro]) .barra-encabezado:not([data-desplazado]) .boton::before {
+  background: var(--color-band-hover);
+}
+body:has([data-hero-oscuro]) .barra-encabezado:not([data-desplazado]) :focus-visible {
+  outline-color: var(--color-band-ink);
 }
