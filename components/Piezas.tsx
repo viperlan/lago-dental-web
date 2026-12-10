@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { clinica, enlaceTelefono } from "@/lib/clinica";
 import type { Servicio } from "@/lib/servicios";
 import { profesionalesDeServicio, type Profesional } from "@/lib/profesionales";
+import { rutaPublica } from "@/lib/rutas";
 import { textos } from "@/lib/textos";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { IconoFlecha } from "@/components/Iconos";
@@ -59,7 +60,7 @@ export function MotivoDiente({ className = "" }: { className?: string }) {
   if (!clinica.icono) return null;
   return (
     <Image
-      src={clinica.icono.src}
+      src={rutaPublica(clinica.icono.src)}
       alt=""
       aria-hidden="true"
       width={clinica.icono.ancho}
@@ -78,7 +79,7 @@ export function LogoCompleto({ className = "", sobreCrema = false }: { className
   if (!clinica.logo) return <span className={className}>{clinica.nombre}</span>;
   return (
     <Image
-      src={clinica.logo.src}
+      src={rutaPublica(clinica.logo.src)}
       alt={clinica.nombre}
       width={clinica.logo.ancho}
       height={clinica.logo.alto}
@@ -167,7 +168,7 @@ export function RetratoProfesional({
   if (profesional.foto) {
     return (
       <Image
-        src={profesional.foto.src}
+        src={rutaPublica(profesional.foto.src)}
         alt={profesional.foto.alt}
         width={profesional.foto.ancho}
         height={profesional.foto.alto}

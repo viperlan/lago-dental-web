@@ -391,15 +391,16 @@
     width: 100%;
     height: auto;
   }
-  /* El brillo: una franja clara que recorre solo el dorado (máscara con la forma del ícono). */
+  /* El brillo: una franja clara que recorre solo el dorado (máscara con la forma del ícono;
+     Emblema.tsx pone su ruta en --mascara-icono, con la subcarpeta de publicación si la hay). */
   .emblema-brillo {
     position: absolute;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
     mix-blend-mode: screen;
-    -webkit-mask: url("/logo/icono-transparente.png") center / contain no-repeat;
-    mask: url("/logo/icono-transparente.png") center / contain no-repeat;
+    -webkit-mask: var(--mascara-icono) center / contain no-repeat;
+    mask: var(--mascara-icono) center / contain no-repeat;
   }
   .emblema-brillo::before {
     content: "";

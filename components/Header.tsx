@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { clinica } from "@/lib/clinica";
+import { rutaPublica } from "@/lib/rutas";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { NavEnlaces } from "@/components/NavEnlaces";
 
@@ -42,7 +43,7 @@ export function Header() {
             className="marca-nombre inline-flex min-h-12 items-center gap-3 font-display text-[1.375rem] whitespace-nowrap text-ink no-underline"
           >
             {icono && (
-              <Image src={icono.src} alt="" width={icono.ancho} height={icono.alto} className="size-11" priority />
+              <Image src={rutaPublica(icono.src)} alt="" width={icono.ancho} height={icono.alto} className="size-11" priority />
             )}
             {clinica.nombre}
           </Link>
