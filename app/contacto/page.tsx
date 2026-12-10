@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contacto" },
 };
 
-/** Un dato de contacto: título y contenido, separados por una línea fina. */
+/** Un dato de contacto sobre la banda oscura: rótulo dorado y contenido crema. */
 function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="border-t border-rule py-6 first:border-t-0 first:pt-0 last:pb-0">
-      <h2 className="text-xl">{titulo}</h2>
-      <div className="mt-2">{children}</div>
+    <section className="border-t border-band-rule pt-6">
+      <h3 className="rotulo font-body">{titulo}</h3>
+      <div className="mt-3 text-lg">{children}</div>
     </section>
   );
 }
@@ -27,22 +27,35 @@ export default function PaginaContacto() {
   return (
     <>
       <EncabezadoPagina titulo={textos.contacto.titulo} intro={textos.contacto.intro} />
-      <div className="banda-interior bg-tint">
-        <div className="contenedor revelar grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          {/* Las dos formas de pedir cita: botones del mismo ancho y alto, a todo el ancho. */}
-          <div className="tarjeta tarjeta-cierre">
-            <Bloque titulo={textos.contacto.whatsapp}>
-              <BotonWhatsApp className="mt-2 w-full" />
-            </Bloque>
-            <Bloque titulo={textos.contacto.telefono}>
-              <p>
-                <Telefono />
-              </p>
-              <BotonLlamar className="boton-grande mt-3 w-full" />
-            </Bloque>
-          </div>
 
-          <div className="tarjeta tarjeta-cierre">
+      {/* Las dos formas de pedir cita, grandes y del mismo alto. */}
+      <div className="bg-surface py-16 md:py-24">
+        <div className="contenedor grid gap-x-[var(--gap-columns)] gap-y-14 md:grid-cols-2">
+          <section aria-labelledby="whatsapp-titulo">
+            <h2 id="whatsapp-titulo" className="text-[clamp(2rem,1.4rem+1.8vw,3rem)]">
+              {textos.contacto.whatsapp}
+            </h2>
+            <BotonWhatsApp className="mt-6 w-full" />
+          </section>
+          <section aria-labelledby="telefono-titulo">
+            <h2 id="telefono-titulo" className="text-[clamp(2rem,1.4rem+1.8vw,3rem)]">
+              {textos.contacto.telefono}
+            </h2>
+            <BotonLlamar className="boton-grande mt-6 w-full" />
+            <p className="mt-3">
+              <Telefono />
+            </p>
+          </section>
+        </div>
+      </div>
+
+      {/* Dónde y cuándo: la banda oscura (el logo no aparece aquí). */}
+      <section aria-labelledby="ubicacion-titulo" className="banda-oscura py-seccion">
+        <div className="contenedor grid gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
+          <h2 id="ubicacion-titulo" className="text-[clamp(2.5rem,1.4rem+3.4vw,4.5rem)] leading-[1.02] lg:col-span-5">
+            {textos.inicio.ubicacionTitulo}
+          </h2>
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
             <Bloque titulo={textos.contacto.direccion}>
               <Direccion />
               <div className="mt-1">
@@ -77,7 +90,7 @@ export default function PaginaContacto() {
             )}
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

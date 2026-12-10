@@ -30,6 +30,12 @@ export const textos = {
   verEquipo: "Conocer al equipo",
   verContacto: "Ver ubicación y contacto",
   fotoPendiente: "Foto por definir",
+  /** Etiqueta visible sobre las fotos de relleno de public/muestra/. */
+  fotoMuestra: "Foto de muestra",
+  /** Crédito de la foto de muestra; el enlace va en `creditoMuestraFuente`. */
+  creditoMuestra: (titulo: string, autor: string, licencia: string) =>
+    `Foto de muestra: «${titulo}», ${autor}, ${licencia}, vía`,
+  creditoMuestraFuente: "Wikimedia Commons",
   explicacionPendiente:
     "La explicación de este servicio se publicará cuando el consultorio la entregue.",
   datosProvisionales:
@@ -62,6 +68,7 @@ export const textos = {
     titulo: "Servicios",
     intro:
       "Conozca los servicios del consultorio, agrupados por especialidad. Cada uno incluye una explicación en lenguaje sencillo.",
+    cantidad: (n: number) => `${n} ${n === 1 ? "servicio" : "servicios"}`,
   },
   servicio: {
     queEs: "¿Qué es?",

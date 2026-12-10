@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { serviciosPorEspecialidad } from "@/lib/servicios";
 import { textos } from "@/lib/textos";
-import { EncabezadoPagina, TarjetaServicio } from "@/components/Piezas";
+import { CierreAgendar, EncabezadoPagina, FilaServicio } from "@/components/Piezas";
 
 export const metadata: Metadata = {
   title: textos.servicios.titulo,
@@ -10,25 +10,42 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaServicios() {
+  const grupos = serviciosPorEspecialidad();
   return (
     <>
       <EncabezadoPagina titulo={textos.servicios.titulo} intro={textos.servicios.intro} />
-      <div className="banda-interior bg-tint">
-        <div className="contenedor space-y-16 md:space-y-20">
-          {serviciosPorEspecialidad().map((grupo) => (
-            <section key={grupo.especialidad} aria-label={grupo.especialidad} className="revelar">
-              <h2 className="text-2xl">{grupo.especialidad}</h2>
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {grupo.servicios.map((servicio) => (
-                  <li key={servicio.slug}>
-                    <TarjetaServicio servicio={servicio} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+
+      {/* Cada especialidad: su nombre a la izquierda (fijo al hacer scroll en escritorio) y sus servicios en filas. */}
+      <div className="bg-surface pt-16 pb-seccion md:pt-20">
+        <div className="contenedor space-y-20 md:space-y-28">
+          {grupos.map((grupo) => {
+            const id = `esp-${grupo.especialidad.toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-")}`;
+            return (
+              <section
+                key={grupo.especialidad}
+                aria-labelledby={id}
+                className="grid items-start gap-x-[var(--gap-columns)] gap-y-6 lg:grid-cols-12"
+              >
+                <div className="lg:sticky lg:top-[calc(var(--header-alto)+2rem)] lg:col-span-4">
+                  <h2 id={id} className="text-[clamp(2rem,1.4rem+1.6vw,3rem)]">
+                    {grupo.especialidad}
+                  </h2>
+                  <p className="mt-2 text-sm text-muted">
+                    {textos.servicios.cantidad(grupo.servicios.length)}
+                  </p>
+                </div>
+                <ul className="lg:col-span-8">
+                  {grupo.servicios.map((servicio) => (
+                    <FilaServicio key={servicio.slug} servicio={servicio} />
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
         </div>
       </div>
+
+      <CierreAgendar />
     </>
   );
 }

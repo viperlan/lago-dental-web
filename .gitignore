@@ -45,3 +45,6 @@ next-env.d.ts
 .claude/settings.local.json
 # Hallmark: caché local de capturas, registros y semilla
 .hallmark/
+# Capturas locales y estado de la skill design-taste-frontend
+capturas/
+.taste-skill/

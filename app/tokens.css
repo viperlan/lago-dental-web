@@ -1,21 +1,22 @@
 /*
-  Tokens de Lago Dental (segundo pase: superficies claras y limpias).
+  Tokens de Lago Dental · rediseño "Bronce sobre papel" (rama rediseno-taste).
   Colores de marca medidos del logo. Contrastes medidos (WCAG 2):
-    tinta    #1f1912  sobre papel 16.9 · blanco 17.4 · tinte 15.8 · chip 15.0
-    suave    #625747  sobre papel 6.8  · blanco 7.1  · tinte 6.4  · chip 6.1
-    bronce   #955100  sobre papel 5.9  · blanco 6.1  · tinte 5.5  · chip 5.2
-    bronce oscuro #72400e sobre papel 8.3 · blanco 8.6 · tinte 7.7 · chip 7.4
-    blanco sobre bronce 6.1 · blanco sobre bronce oscuro 8.6
-  Oro, oro claro y crema dorada: solo decoración plana, nunca color de texto.
+    suave    #5e5242  sobre papel 7.1  · tinte 6.5
+    bronce   #955100  sobre papel 5.7  · blanco 6.1  · tinte 5.2
+    bronce oscuro #72400e sobre chip 7.0
+    blanco sobre bronce 6.1
+    banda: crema #f6e7b3 sobre #2e1c0b 13.2 · crema suave #e9dcc4 12.0 · atenuado #d8c6a6 9.8
+           oro claro #d79f29 sobre #2e1c0b 6.9 (solo números grandes y líneas)
+  Oro y oro claro: solo decoración o cifras grandes en la banda, nunca texto corrido.
 */
 @theme static {
-  /* Escala tipográfica: el cuerpo nunca baja de 18 px (CLAUDE.md). */
+  /* Escala tipográfica: el cuerpo nunca baja de 18 px; el secundario, de 16 px. */
   --text-xs: 1rem;
   --text-xs--line-height: 1.5;
   --text-sm: 1rem;
   --text-sm--line-height: 1.5;
-  --text-md: 1.125rem;
-  --text-base: 1.125rem;
+  --text-md: 1.1875rem;
+  --text-base: 1.1875rem;
   --text-base--line-height: 1.6;
   --text-lg: 1.25rem;
   --text-lg--line-height: 1.55;
@@ -23,25 +24,28 @@
   --text-xl--line-height: 1.3;
   --text-2xl: 1.875rem;
   --text-2xl--line-height: 1.2;
-  /* Titulares con escala fluida. */
-  --text-hero: clamp(2.375rem, 2.6vw + 1.5rem, 3.875rem);
-  --text-display-s: clamp(2.25rem, 2.4vw + 1.4rem, 3.5rem);
-  --text-section: clamp(2rem, 2vw + 1.25rem, 3.25rem);
-  --text-title: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
-  --text-lead: clamp(1.25rem, 0.4vw + 1.125rem, 1.5rem);
+  /* Titulares con escala fluida: el de portada es el momento tipográfico. */
+  --text-hero: clamp(2.5rem, 1.1rem + 4.7vw, 5.5rem);
+  --text-display-s: clamp(2.5rem, 1.4rem + 3.4vw, 4.5rem);
+  --text-section: clamp(2.125rem, 1.3rem + 2.4vw, 3.5rem);
+  --text-fila: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-title: clamp(1.375rem, 1.2rem + 0.4vw, 1.625rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  --text-numero: clamp(4rem, 2.5rem + 4vw, 6.5rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Superficies claras */
-  --color-paper: #fdfbf7;
+  /* Superficies */
+  --color-paper: #fbf7f0;
   --color-surface: #ffffff;
-  --color-tint: #f8f3ea;
-  --color-chip: #f4ede5;
-  --color-slot: #f6f1eb;
+  --color-tint: #f4ece0;
+  --color-chip: #f1e7d8;
+  --color-slot: #efe5d6;
   --color-ink: #1f1912;
   --color-ink-2: #3d3226;
-  --color-muted: #625747;
-  --color-rule: #e9e0d1;
+  --color-muted: #5e5242;
+  --color-rule: #e3d7c4;
+  --color-rule-strong: #cdbb9f;
 
   /* Marca */
   --color-accent: #955100;
@@ -52,23 +56,31 @@
   --color-cream: #f6e7b3;
   --color-focus: #72400e;
 
-  --font-display: var(--font-jost), "Jost", ui-sans-serif, sans-serif;
-  --font-body: var(--font-nunito-sans), "Nunito Sans", ui-sans-serif, sans-serif;
-  --font-outlier: var(--font-dm-mono), "DM Mono", ui-monospace, monospace;
+  /* Banda oscura: bronce casi chocolate con texto crema. */
+  --color-band: #2e1c0b;
+  --color-band-2: #3b2512;
+  --color-band-ink: #f6e7b3;
+  --color-band-ink-2: #e9dcc4;
+  --color-band-rule: #5a3f22;
+  /* Crema más clara para hover sobre la banda, y marcador "por definir" atenuado (9.6:1). */
+  --color-band-hover: #fff8e6;
+  --color-band-muted: #d8c6a6;
 
-  --radius-chip: 14px;
-  --radius-card: 24px;
-  --radius-slot: 32px;
+  --font-display: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  --font-body: var(--font-atkinson), "Atkinson Hyperlegible Next", ui-sans-serif, sans-serif;
+  --font-outlier: var(--font-atkinson), "Atkinson Hyperlegible Next", ui-sans-serif, sans-serif;
+
+  /* Un solo juego de radios: marcos casi rectos, botones en píldora. */
+  --radius-chip: 6px;
+  --radius-card: 8px;
+  --radius-slot: 8px;
   --radius-pill: 999px;
 
-  /* Sombras suaves en capas, tono cálido. */
   --shadow-sm: 0 1px 2px oklch(30% 0.03 60 / 0.06), 0 4px 12px -2px oklch(30% 0.03 60 / 0.06);
   --shadow-md: 0 1px 2px oklch(30% 0.03 60 / 0.06), 0 8px 24px -6px oklch(30% 0.04 60 / 0.12);
   --shadow-lg: 0 2px 4px oklch(30% 0.03 60 / 0.06), 0 20px 44px -12px oklch(30% 0.05 60 / 0.2);
-  /* Jost es geométrica y abierta: tracking negativo leve, interlineado un poco más amplio. */
+  /* Fraunces a gran tamaño: tracking negativo leve, sin apretar de más. */
   --tracking-display: -0.012em;
-  /* Títulos de tarjeta: 32 a 36 px, por debajo de los títulos de sección. */
-  --text-card: clamp(2rem, 0.4vw + 1.8rem, 2.25rem);
 }
 
 :root {
@@ -82,16 +94,14 @@
   --space-3xl: 96px;
   --dur-micro: 120ms;
   --dur-short: 220ms;
-  --dur-entrada: 460ms;
+  --dur-entrada: 520ms;
   --dur-revelar: 600ms;
-  --container: 75rem;
+  --container: 80rem;
   --gutter: 48px;
   --gap-columns: 32px;
-  --section-gap: 112px;
-  --glint: #ffffff;
-  --display-weight: 600;
-  /* Cápsula translúcida del encabezado. */
-  --header-glass: color-mix(in oklab, var(--color-surface) 82%, transparent);
+  --section-gap: 128px;
+  --display-weight: 400;
+  --header-alto: 76px;
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap: 88px; --gap-columns: 24px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; } }
+@media (max-width: 60rem) { :root { --gutter: 32px; --section-gap: 96px; --gap-columns: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap: 72px; --gap-columns: 16px; } }

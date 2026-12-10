@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Mono, Jost, Nunito_Sans } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Fraunces } from "next/font/google";
 import { clinica } from "@/lib/clinica";
 import { textos } from "@/lib/textos";
 import { Header } from "@/components/Header";
@@ -9,25 +9,17 @@ import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { Revelar } from "@/components/Revelar";
 import "./globals.css";
 
-// Títulos.
-const jost = Jost({
-  variable: "--font-jost",
+// Títulos: serif suave y cálida (ejes SOFT y tamaño óptico).
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
-  weight: ["600"],
+  axes: ["SOFT", "opsz"],
 });
 
-// Texto de cuerpo.
-const nunitoSans = Nunito_Sans({
-  variable: "--font-nunito-sans",
+// Texto: diseñada para lectores con baja visión.
+const atkinson = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "600", "700"],
-});
-
-// Solo horarios y teléfono.
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -45,9 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${jost.variable} ${nunitoSans.variable} ${dmMono.variable} antialiased`}
+      className={`${fraunces.variable} ${atkinson.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col pb-24 lg:pb-0">
+      <body className="flex min-h-dvh flex-col pb-[88px] lg:pb-0">
         <a
           href="#contenido"
           className="boton sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"

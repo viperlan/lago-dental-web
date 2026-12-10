@@ -1,13 +1,11 @@
-/* Hallmark · shape: Stage hero over card grids (second pass, rediseno-moderno, by request) · genre: modern-minimal · theme: Dose base restyled light and clean (by request) · redesign: full
- * hero: Stage (/), Settled (inner pages) · nav: floating glass pill that compacts on scroll, animated active indicator · footer: mast · imagery: one photo slot in the hero (soft bronze shape with the icon until a photo exists) · signature: the logo's own words as the headline beside the photo slot · dose: light surfaces, pill controls, no grain, no window light
- * type: Jost 600 heads, Nunito Sans body, DM Mono only for hours and phone (by request) · closing cards: one treatment, equal height, actions anchored to the bottom
- * axes: light/geometric-sans/chromatic-bronze · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S3 R4 V4 · weakest: S, still no photographs or real contact data; the headline uses the logo's words and the cards carry the real services and professionals */
-/* Hallmark · waive 44c · the home Stage hero fills the screen with its 600px photo slot; servicios, equipo and contacto open with a Settled page header · a consultorio's inner pages are reference pages, the patient comes for the content right below the title */
-/* Hallmark · waive 77 · inner pages keep the reading column under 80 characters per line, as CLAUDE.md asks · the mass on servicios, equipo and contacto is the white cards on the tint band, not wider text */
-/* Hallmark · waive 78 · inner-page h2s title blocks inside a card (¿Qué es?, Teléfono, each especialidad) · they are labels for patients reading one treatment, not page sections that compete with the h1 */
-/* Hallmark · waive 49b · service names come from lib/servicios.ts (Extracción de terceros molares) and may not be shortened · in the narrow equipo card wrapping beats overflow at 320px */
-/* Hallmark · waive 59 · on a servicio page ¿Qué es? and its siblings are subsections inside one card, divided by a rule · the section gap applies between bands, not inside the treatment text */
+/* Hallmark · second review only (sloplint --render); design by design-taste-frontend · genre: editorial · theme: Bronce sobre papel · type: Fraunces + Atkinson Hyperlegible Next */
+/* Hallmark · keep 7b · --color-surface stays pure #ffffff: the client's logo PNG has a white ground and CLAUDE.md asks it on white, never tinted */
+/* design-taste-frontend · kind: service (consultorio odontológico) · rama rediseno-taste
+ * deal: hero split (foto a la derecha) · nav-mega -> re-dealt a barra simple (4 enlaces, sin panel) · footer-columns · close-type · rhythm dark-band (pedido por el cliente; surface-pairs dealt) · buttons arrow · mark: el logo del cliente
+ * palette: brand (colores del logo: bronce #955100, crema #f6e7b3, banda #2e1c0b); la paleta repartida (cool-white-slate, verde azulado) choca con el logo y con CLAUDE.md
+ * type: Fraunces (títulos, SOFT 50) + Atkinson Hyperlegible Next (texto), elegida por el cliente entre 2 opciones
+ * moments: picture-develops (la foto de muestra se revela de gris a color, solo opacity/transform, < 700 ms) · pasos que se dibujan en la banda oscura (una vez) · pinned-chapters descartado: CLAUDE.md no permite scroll fijado
+ * photos: 1 de muestra (biblioteca, d88), con etiqueta visible "Foto de muestra" por pedido del cliente y CLAUDE.md */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -32,14 +30,8 @@
   padding-bottom: var(--section-gap);
 }
 
-/* Banda de contenido de las páginas interiores: arranca cerca del encabezado. */
-@utility banda-interior {
-  padding-top: var(--space-xl);
-  padding-bottom: var(--section-gap);
-}
-
 @layer components {
-  /* ---------- Botones en píldora ---------- */
+  /* ---------- Botones en píldora con flecha ---------- */
   .boton {
     position: relative;
     isolation: isolate;
@@ -47,8 +39,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-xs);
-    min-height: 52px;
+    gap: var(--space-sm);
+    min-height: 54px;
     padding-inline: 28px;
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
@@ -59,7 +51,6 @@
     text-decoration: none;
     background: var(--color-accent);
     color: var(--color-accent-ink);
-    box-shadow: var(--shadow-sm);
     transition: transform var(--dur-micro) var(--ease-out);
   }
   /* Capa más oscura que aparece al pasar el mouse (solo opacidad). */
@@ -82,77 +73,109 @@
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
+  /* En pantallas muy angostas el botón puede partir su texto en vez de salirse. */
+  @media (max-width: 24rem) {
+    .boton {
+      padding-inline: 20px;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+  .boton-flecha {
+    flex: none;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .boton:hover .boton-flecha {
+    transform: translateX(4px);
+  }
   .boton-grande {
-    min-height: 52px;
+    min-height: 60px;
     padding-inline: 32px;
     font-size: var(--text-lg);
   }
   .boton-secundario {
-    background: var(--color-surface);
+    background: transparent;
     color: var(--color-accent-deep);
-    box-shadow: inset 0 0 0 1.5px var(--color-accent), var(--shadow-sm);
+    box-shadow: inset 0 0 0 1.5px var(--color-accent);
   }
   .boton-secundario::before {
     background: var(--color-chip);
   }
+  /* Sobre la banda oscura: crema con texto oscuro, y contorno crema. */
+  .boton-claro {
+    background: var(--color-band-ink);
+    color: var(--color-band);
+  }
+  .boton-claro::before {
+    background: var(--color-band-hover);
+  }
+  .boton-contorno-claro {
+    background: transparent;
+    color: var(--color-band-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-band-ink);
+  }
+  .boton-contorno-claro::before {
+    background: var(--color-band-2);
+  }
 
-  /* ---------- Tarjetas ---------- */
+  /* ---------- Paneles (solo donde el contenido es un panel) ---------- */
   .tarjeta {
     border-radius: var(--radius-card);
     background: var(--color-surface);
-    box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-sm);
+    box-shadow: 0 0 0 1px var(--color-rule);
   }
 
-  /* Tarjetas de cierre (ubicación y agendar): mismo tratamiento, misma altura en la fila,
-     contenido arriba y acciones ancladas abajo. Borde y sombra las separan del fondo blanco. */
-  .tarjeta-cierre {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: var(--space-lg);
-    box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-md);
+  /* ---------- Filas tipo índice (servicios, especialidades) ---------- */
+  .fila {
+    position: relative;
+    isolation: isolate;
+    border-top: 1px solid var(--color-rule-strong);
+    transition: transform var(--dur-short) var(--ease-out);
   }
-  @media (min-width: 40rem) {
-    .tarjeta-cierre {
-      padding: var(--space-xl);
-    }
+  .fila:last-child {
+    border-bottom: 1px solid var(--color-rule-strong);
   }
-  .titulo-tarjeta {
-    max-width: none;
-    font-size: var(--text-card);
+  .fila::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-surface);
+    opacity: 0;
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  .fila:hover::after {
+    opacity: 1;
+  }
+  .fila-titulo {
+    font-size: var(--text-fila);
     line-height: 1.15;
+    max-width: none;
   }
-  .acciones-tarjeta {
-    margin-top: auto;
-    padding-top: var(--space-xl);
+  .fila:hover .flecha {
+    transform: translateX(6px);
+  }
+  .fila:hover .enlace-tarjeta {
+    color: var(--color-accent-deep);
+  }
+  .fila:has(.enlace-tarjeta:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
-  /* Tarjeta que es un enlace: se eleva 4 px y su sombra crece (capa ::after, solo opacidad). */
+  /* Elemento que es un enlace completo: se eleva 4 px. */
   .tarjeta-enlace {
     position: relative;
     isolation: isolate;
     transition: transform var(--dur-short) var(--ease-out);
   }
-  .tarjeta-enlace::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    box-shadow: var(--shadow-lg);
-    opacity: 0;
-    transition: opacity var(--dur-short) var(--ease-out);
-  }
   .tarjeta-enlace:hover {
     transform: translateY(-4px);
-  }
-  .tarjeta-enlace:hover::after {
-    opacity: 1;
   }
   .tarjeta-enlace:active {
     transform: translateY(-1px);
   }
-  /* El enlace del título cubre toda la tarjeta. */
+  /* El enlace del título cubre todo el elemento. */
   .enlace-tarjeta {
     text-decoration: none;
   }
@@ -168,12 +191,12 @@
   }
   .tarjeta-enlace:has(.enlace-tarjeta:focus-visible) {
     outline: 3px solid var(--color-focus);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
   .tarjeta-enlace:hover .enlace-tarjeta {
     color: var(--color-accent-deep);
   }
-  /* Flecha de la esquina: se desplaza al pasar el mouse. */
+  /* Flecha: se desplaza al pasar el mouse. */
   .flecha {
     color: var(--color-accent);
     transition: transform var(--dur-short) var(--ease-out);
@@ -182,37 +205,34 @@
     transform: translateX(4px);
   }
 
-  /* Chip bronce suave con un ícono de línea. */
-  .chip-icono {
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    width: 52px;
-    height: 52px;
-    border-radius: var(--radius-chip);
-    background: var(--color-chip);
+  /* Rótulo pequeño sobre un título (especialidad, número de paso). */
+  .rotulo {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
     color: var(--color-accent);
   }
 
-  /* Etiqueta en píldora (especialidad, "Con cita previa"). */
+  /* Etiqueta (especialidad, "Con cita previa"): texto con filete, sin relleno de color. */
   .etiqueta-tag {
     display: inline-flex;
     align-items: center;
-    padding: calc(var(--space-xs) * 0.75) var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
     border-radius: var(--radius-pill);
-    background: var(--color-chip);
-    color: var(--color-accent-deep);
+    box-shadow: inset 0 0 0 1px var(--color-rule-strong);
+    color: var(--color-ink-2);
     font-size: var(--text-sm);
-    font-weight: 600;
     line-height: 1.4;
   }
   .etiqueta-tag-borde {
-    background: var(--color-surface);
-    color: var(--color-ink-2);
-    box-shadow: inset 0 0 0 1px var(--color-rule);
+    background: var(--color-chip);
+    box-shadow: none;
+    color: var(--color-accent-deep);
+    font-weight: 600;
   }
 
-  /* Enlace de texto en bronce con objetivo táctil de 48 px. */
+  /* Enlace de texto en bronce con objetivo táctil de 48 px; el subrayado se engrosa. */
   .enlace {
     display: inline-flex;
     align-items: center;
@@ -221,20 +241,21 @@
     color: var(--color-accent);
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.22em;
+    text-underline-offset: 0.24em;
+    transition: text-decoration-thickness var(--dur-short) var(--ease-out);
   }
   .enlace:hover {
     color: var(--color-accent-deep);
+    text-decoration-thickness: 3px;
   }
   .enlace:active {
     color: var(--color-ink);
   }
 
-  /* Horarios y teléfonos reales: DM Mono. */
+  /* Horarios y teléfonos reales: cifras tabulares. */
   .dato {
     font-family: var(--font-outlier);
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0;
   }
 
   /* Marcador "por definir": pequeño y atenuado, en la fuente de texto. */
@@ -251,76 +272,87 @@
     place-items: center;
     aspect-ratio: 4 / 5;
     width: 100%;
-    border-radius: 20px;
+    border-radius: var(--radius-slot);
     background: var(--color-slot);
-    color: var(--color-accent-deep);
+    color: var(--color-accent);
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: var(--tracking-display);
+    font-variation-settings: "SOFT" 100;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 
-  /* ---------- Primera pantalla: espacio para la foto ---------- */
-  .marco-foto {
+  /* ---------- Banda oscura (bronce casi chocolate, texto crema) ---------- */
+  .banda-oscura {
+    background: var(--color-band);
+    color: var(--color-band-ink-2);
+  }
+  .banda-oscura :where(h1, h2, h3) {
+    color: var(--color-band-ink);
+  }
+  .banda-oscura .enlace {
+    color: var(--color-band-ink);
+  }
+  .banda-oscura .enlace:hover,
+  .banda-oscura .enlace:active {
+    color: var(--color-band-hover);
+  }
+  .banda-oscura .por-definir {
+    color: var(--color-band-muted);
+  }
+  .banda-oscura .rotulo {
+    color: var(--color-gold-light);
+  }
+  .banda-oscura :focus-visible,
+  .banda-oscura .boton:focus-visible {
+    outline-color: var(--color-band-ink);
+  }
+  .numero-banda {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100;
+    font-size: var(--text-numero);
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-gold-light);
+  }
+
+  /* ---------- Foto de muestra con su etiqueta visible ---------- */
+  .foto-muestra {
     position: relative;
-    display: grid;
-    place-items: center;
     overflow: hidden;
     border-radius: var(--radius-slot);
     background: var(--color-slot);
   }
-  .marco-foto-forma {
-    position: absolute;
-    width: 78%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: color-mix(in oklab, var(--color-accent) 8%, transparent);
+  .foto-muestra img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .marco-foto-anillo {
+  .foto-muestra-etiqueta {
     position: absolute;
-    width: 92%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--color-gold) 45%, transparent);
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.5;
   }
 
-  /* ---------- Encabezado: cápsula translúcida ---------- */
-  .capsula {
-    position: relative;
-    isolation: isolate;
-    border-radius: 28px;
-    transform-origin: top center;
-    transition: transform var(--dur-short) var(--ease-out);
+  /* Ícono del diente como motivo grande, solo sobre fondos claros (su PNG tiene fondo blanco). */
+  .motivo-diente {
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+    pointer-events: none;
+    user-select: none;
   }
-  .capsula::before,
-  .capsula::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-  }
-  .capsula::before {
-    background: var(--header-glass);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    backdrop-filter: blur(16px) saturate(1.4);
-    box-shadow: 0 0 0 1px var(--color-rule), var(--shadow-sm);
-  }
-  .capsula::after {
-    box-shadow: var(--shadow-md);
-    opacity: 0;
-    transition: opacity var(--dur-short) var(--ease-out);
-  }
-  /* Al hacer scroll la cápsula se compacta (escala) y su sombra se marca. */
-  [data-compacto] .capsula {
-    transform: translateY(-6px) scale(0.975);
-  }
-  [data-compacto] .capsula::after {
-    opacity: 1;
-  }
-  @media (min-width: 64rem) {
-    .capsula {
-      border-radius: var(--radius-pill);
-    }
+
+  /* ---------- Encabezado: barra opaca ---------- */
+  .barra-encabezado {
+    background: var(--color-surface);
+    box-shadow: 0 1px 0 var(--color-rule);
   }
 
   /* Indicador del enlace activo: una barra que se desliza entre enlaces. */
@@ -346,11 +378,9 @@
     opacity: 1;
   }
 
-  /* Barra inferior de WhatsApp en móvil y tableta: también translúcida. */
+  /* Barra inferior de WhatsApp en móvil y tableta: opaca. */
   .barra-movil {
-    background: var(--header-glass);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    backdrop-filter: blur(16px) saturate(1.4);
+    background: var(--color-surface);
     box-shadow: 0 -1px 0 var(--color-rule);
   }
 
@@ -359,7 +389,7 @@
   @keyframes entrar {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
@@ -368,31 +398,75 @@
   }
   .entrar {
     animation: entrar var(--dur-entrada) var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 70ms);
+    animation-delay: calc(var(--i, 0) * 50ms);
   }
 
-  /* Aparición de secciones al hacer scroll: solo se ocultan después de hidratar (Revelar.tsx). */
-  .revelar {
-    transition:
-      opacity var(--dur-revelar) var(--ease-out),
-      transform var(--dur-revelar) var(--ease-out);
+  /* Momento 1: la foto se revela de gris a color (una copia gris se desvanece). */
+  @keyframes revelar-foto {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: none;
+    }
   }
-  html.js-revelar .revelar:not([data-visible]) {
+  @keyframes desvanecer {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  .foto-revela img {
+    animation: revelar-foto 680ms var(--ease-out) both;
+  }
+  .foto-revela .foto-gris {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    filter: grayscale(1) contrast(0.92) brightness(1.04);
+    animation: desvanecer 600ms var(--ease-out) 80ms both;
+    pointer-events: none;
+  }
+
+  /* Momento 2: en la banda oscura la línea de los pasos se dibuja y los pasos suben, una vez.
+     Solo se ocultan después de hidratar (Revelar.tsx añade html.js-revelar). */
+  .pasos-linea {
+    transform-origin: left center;
+    transition: transform 650ms var(--ease-out);
+  }
+  .paso {
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 500ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 110ms + 120ms);
+  }
+  html.js-revelar .revelar:not([data-visible]) .pasos-linea {
+    transform: scaleX(0);
+  }
+  html.js-revelar .revelar:not([data-visible]) .paso {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .entrar {
+    .entrar,
+    .foto-revela img {
       animation: none;
     }
-    html.js-revelar .revelar {
+    .foto-revela .foto-gris {
+      display: none;
+    }
+    html.js-revelar .revelar .pasos-linea,
+    html.js-revelar .revelar .paso {
       opacity: 1 !important;
       transform: none !important;
     }
     .tarjeta-enlace:hover,
     .tarjeta-enlace:hover .flecha,
-    [data-compacto] .capsula {
+    .fila:hover .flecha,
+    .boton:hover .boton-flecha {
       transform: none;
     }
   }
