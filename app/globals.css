@@ -5,7 +5,7 @@
  * palette: brand (colores del logo: bronce #955100, crema #f6e7b3, banda #2e1c0b); la paleta repartida (cool-white-slate, verde azulado) choca con el logo y con CLAUDE.md
  * type: Fraunces (títulos, SOFT 50) + Atkinson Hyperlegible Next (texto), elegida por el cliente entre 2 opciones
  * hero (rama hero-oscuro, pedido del cliente): primera pantalla espresso con el ícono transparente, halo y dos anillos estáticos; encabezado transparente encima
- * moments: el ícono entra con fundido y un brillo recorre el dorado una vez (sin bucle) · pasos que se dibujan en la banda oscura (una vez) · pinned-chapters descartado: CLAUDE.md no permite scroll fijado
+ * moments: movimiento ambiental del emblema (flota, brillo cada 7 s, anillos que pulsan; máx. 2 a la vez; botón "Pausar animación") · pasos que se dibujan en la banda oscura (una vez) · pinned-chapters descartado: CLAUDE.md no permite scroll fijado
  * photos: ninguna por ahora; las reales irán en el equipo y en "Conozca el consultorio" (PENDIENTES.md) */
 @import "tailwindcss";
 @import "./tokens.css";
@@ -481,37 +481,89 @@
     animation-delay: calc(var(--i, 0) * 50ms);
   }
 
-  /* Momento 1 (la única animación de la primera pantalla): el ícono entra con fundido y,
-     al terminar, un brillo lento recorre el dorado una vez. Sin bucle. CSS puro. */
-  @keyframes fundido {
-    from {
-      opacity: 0;
+  /* Momento 1: movimiento ambiental del emblema (solo con data-animar, que pone EmblemaHero
+     al hidratar). Nunca más de 2 animaciones a la vez (CLAUDE.md, regla 6):
+       · el ícono flota 8 px en un ciclo de 8 s (siempre);
+       · en un ciclo compartido de 7 s, primero el brillo recorre el dorado (0–25 %) y
+         después pulsan los anillos (30–95 %); no se superponen.
+     Se congela con "Pausar animación", fuera de pantalla o con la pestaña oculta. */
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
     }
-    to {
-      opacity: 1;
+    50% {
+      transform: translateY(-8px);
     }
   }
-  @keyframes brillo {
+  @keyframes brillo-ciclo {
     0% {
       opacity: 0;
       transform: translateX(-70%);
     }
-    15% {
+    4% {
       opacity: 1;
     }
-    85% {
+    21% {
       opacity: 1;
     }
+    25%,
     100% {
       opacity: 0;
       transform: translateX(70%);
     }
   }
-  .emblema-entra .emblema-icono {
-    animation: fundido 650ms var(--ease-out) both;
+  @keyframes pulso-anillos {
+    0%,
+    30% {
+      opacity: 1;
+    }
+    62% {
+      opacity: 0.5;
+    }
+    95%,
+    100% {
+      opacity: 1;
+    }
   }
-  .emblema-entra .emblema-brillo::before {
-    animation: brillo 2200ms cubic-bezier(0.45, 0, 0.25, 1) 500ms 1 both;
+  [data-animar] .emblema-icono {
+    animation: flotar 8s ease-in-out infinite;
+  }
+  [data-animar] .emblema-brillo::before {
+    animation: brillo-ciclo 7s ease-in-out infinite;
+  }
+  [data-animar] .emblema-anillo {
+    animation: pulso-anillos 7s ease-in-out infinite;
+  }
+  .emblema-control:is([data-pausado], [data-fuera], [data-oculta]) :is(.emblema-icono, .emblema-anillo),
+  .emblema-control:is([data-pausado], [data-fuera], [data-oculta]) .emblema-brillo::before {
+    animation-play-state: paused;
+  }
+
+  /* Botón discreto para congelar el movimiento: texto crema, objetivo táctil de 44 px. */
+  .boton-pausa {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px;
+    padding-inline: var(--space-sm);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-band-ink-2);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+    cursor: pointer;
+  }
+  .boton-pausa:hover {
+    color: var(--color-band-ink);
+    text-decoration-thickness: 2px;
+  }
+  .boton-pausa:focus-visible {
+    outline: 3px solid var(--color-band-ink);
+    outline-offset: 2px;
   }
 
   /* Momento 2: en la banda oscura la línea de los pasos se dibuja y los pasos suben, una vez.
@@ -536,10 +588,13 @@
 
   @media (prefers-reduced-motion: reduce) {
     .entrar,
-    .emblema-entra .emblema-icono {
+    [data-animar] .emblema-icono,
+    [data-animar] .emblema-anillo,
+    [data-animar] .emblema-brillo::before {
       animation: none;
     }
-    .emblema-brillo {
+    .emblema-brillo,
+    .boton-pausa {
       display: none;
     }
     html.js-revelar .revelar .pasos-linea,

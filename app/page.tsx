@@ -10,7 +10,6 @@ import { Dato, esMarcador } from "@/components/Marcador";
 import { IconoFlecha } from "@/components/Iconos";
 import {
   BotonLlamar,
-  Emblema,
   EnlaceTexto,
   EtiquetasProfesional,
   FilaServicio,
@@ -18,6 +17,7 @@ import {
   RetratoProfesional,
 } from "@/components/Piezas";
 import { Direccion, EnlaceComoLlegar, ListaHorarios } from "@/components/Ubicacion";
+import { EmblemaHero } from "@/components/EmblemaHero";
 
 export const metadata: Metadata = {
   title: { absolute: textos.meta.inicio },
@@ -33,7 +33,8 @@ export default function Inicio() {
     <>
       {/* 1 · Primera pantalla oscura: titular grande en crema a la izquierda; el ícono con halo y
           anillos a la derecha. Desde 768 px sube bajo el encabezado, que se ve transparente encima.
-          Única animación: el ícono entra con fundido y un brillo recorre el dorado una vez. */}
+          Movimiento ambiental con botón de pausa (EmblemaHero): el ícono flota, un brillo lo
+          recorre y los anillos pulsan, nunca más de 2 a la vez. */}
       <div data-hero-oscuro className="hero-oscuro md:-mt-[var(--header-alto)]">
         <div className="contenedor grid items-center gap-x-[var(--gap-columns)] gap-y-12 pt-10 pb-20 md:pt-[calc(var(--header-alto)+4rem)] md:pb-24 lg:min-h-svh lg:grid-cols-12 lg:pt-[calc(var(--header-alto)+3rem)] lg:pb-16">
           <div className="lg:col-span-7">
@@ -50,9 +51,8 @@ export default function Inicio() {
             </div>
           </div>
 
-          <div className="flex flex-col items-center lg:col-span-5">
-            <Emblema entra className="max-w-[18rem] sm:max-w-[22rem] lg:max-w-[30rem]" />
-            <p className="etiqueta-hero mt-6 text-center">{textos.inicio.etiquetaHero}</p>
+          <div className="lg:col-span-5">
+            <EmblemaHero etiqueta={textos.inicio.etiquetaHero} />
           </div>
         </div>
       </div>

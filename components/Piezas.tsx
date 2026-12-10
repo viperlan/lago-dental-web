@@ -242,27 +242,6 @@ export function BotonLlamar({ className = "", tono = "bronce" }: { className?: s
   );
 }
 
-/**
- * El ícono transparente grande sobre fondo oscuro, con halo suave y dos anillos finos
- * concéntricos (estáticos). `entra`: fundido al cargar y un brillo que recorre el dorado
- * una sola vez (globals.css); con prefers-reduced-motion queda quieto.
- */
-export function Emblema({ entra = false, className = "" }: { entra?: boolean; className?: string }) {
-  const icono = clinica.iconoTransparente;
-  if (!icono) return null;
-  return (
-    <div className={`emblema ${entra ? "emblema-entra" : ""} ${className}`} aria-hidden="true">
-      <span className="emblema-anillo" />
-      <span className="emblema-anillo emblema-anillo-interior" />
-      <span className="emblema-halo" />
-      <span className="emblema-icono">
-        <Image src={icono.src} alt="" width={icono.ancho} height={icono.alto} priority />
-        <span className="emblema-brillo" />
-      </span>
-    </div>
-  );
-}
-
 /** Cierre de las páginas interiores: la banda oscura con las dos formas de pedir cita. */
 export function CierreAgendar() {
   return (

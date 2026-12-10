@@ -48,6 +48,9 @@ export const textos = {
     descripcion: (especialidades: string[]) => `${listaEnTexto(especialidades)}.`,
     /** Etiqueta pequeña bajo el ícono de la primera pantalla (texto entregado por el consultorio). */
     etiquetaHero: "Con cita previa · Lago Agrio, Sucumbíos",
+    /** Botón que congela el movimiento decorativo de la primera pantalla. */
+    pausarAnimacion: "Pausar animación",
+    reanudarAnimacion: "Reanudar animación",
     serviciosTitulo: "Servicios",
     serviciosIntro: "Algunos de los tratamientos que ofrecemos.",
     equipoTitulo: "Nuestro equipo",

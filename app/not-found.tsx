@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { textos } from "@/lib/textos";
 import { IconoFlecha } from "@/components/Iconos";
-import { Emblema } from "@/components/Piezas";
+import { Emblema } from "@/components/Emblema";
 
 export const metadata: Metadata = {
   title: textos.noEncontrada.titulo,
