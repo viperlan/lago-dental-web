@@ -1,0 +1,51 @@
+# Publica el sitio en GitHub Pages cada vez que se sube algo a master.
+# Queda en https://<usuario>.github.io/<repositorio>/: se compila con esa subcarpeta
+# (NEXT_PUBLIC_BASE_PATH, ver next.config.ts) y la carpeta out/ se sube a la rama gh-pages.
+# Una sola vez, en el repositorio: Settings → Pages → Deploy from a branch → gh-pages / (root).
+# Se compila en Linux a propósito: Next.js 16.5 en Windows guarda los archivos de precarga
+# (__next.*.txt) en subcarpetas y el navegador no los encuentra.
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar para la subcarpeta del repositorio
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+
+      - name: Subir out/ a la rama gh-pages
+        working-directory: out
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publica ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
